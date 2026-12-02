@@ -21,6 +21,7 @@ Thumbs.db
 
 # Large / raw temporary files
 *.pdf
+!powerbi/Finance360.pdf
 *.sql.dump
 *.bak
 *.tmp
