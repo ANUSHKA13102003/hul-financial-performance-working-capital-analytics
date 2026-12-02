@@ -9,7 +9,9 @@ and optionally loads verified tables into PostgreSQL via DATABASE_URL.
 from __future__ import annotations
 
 import argparse
+import json
 import os
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +21,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 ACTUALS_CSV = PROJECT_ROOT / "data" / "hul_financials.csv"
 BUDGET_CSV = PROJECT_ROOT / "data" / "illustrative_budget.csv"
 SCHEMA_SQL = PROJECT_ROOT / "sql" / "schema.sql"
+DASHBOARD_JSON = PROJECT_ROOT / "dashboard" / "data" / "finance360_data.json"
 
 ACTUALS_NUMERIC_COLS = [
     "revenue_from_operations",
@@ -264,12 +267,121 @@ def load_into_postgresql(
         conn.commit()
 
 
+def _clean_record(record: dict[str, Any]) -> dict[str, Any]:
+    """Convert pandas/numpy NaN and Timestamp values into JSON-safe native Python types."""
+    out: dict[str, Any] = {}
+    for k, v in record.items():
+        if pd.isna(v):
+            out[k] = None
+        elif isinstance(v, pd.Timestamp):
+            out[k] = v.strftime("%Y-%m-%d")
+        elif hasattr(v, "item"):
+            out[k] = v.item()
+        else:
+            out[k] = v
+    return out
+
+
+def export_dashboard_data(
+    actuals_df: pd.DataFrame,
+    budget_df: pd.DataFrame,
+    dq_report: dict[str, Any],
+    output_path: Path = DASHBOARD_JSON,
+) -> Path:
+    """Export validated financial KPIs, budget variance, scenarios, and alerts to JSON for the web dashboard."""
+    from src.alerts import evaluate_early_warnings
+    from src.metrics import (
+        compute_budget_variance,
+        compute_financial_metrics,
+        run_scenario_analysis,
+    )
+
+    metrics_df = compute_financial_metrics(actuals_df)
+    variance_df = compute_budget_variance(metrics_df, budget_df)
+    scenario_df = run_scenario_analysis(metrics_df)
+    alerts = evaluate_early_warnings(metrics_df, variance_df)
+
+    fy21 = metrics_df.loc[metrics_df["fiscal_year"] == "FY21"].iloc[0]
+    fy25 = metrics_df.loc[metrics_df["fiscal_year"] == "FY25"].iloc[0]
+    cagr_pct = round(
+        ((float(fy25["revenue_from_operations"]) / float(fy21["revenue_from_operations"])) ** 0.25 - 1.0)
+        * 100.0,
+        2,
+    )
+
+    payload = {
+        "metadata": {
+            "project": "Finance360 — HUL Financial Performance, Cash Flow & Working Capital Analytics",
+            "company": "Hindustan Unilever Limited (HUL)",
+            "reporting_basis": "Consolidated Ind AS",
+            "unit": "INR Crore",
+            "period_covered": "FY21–FY25 (Ended 31st March)",
+            "fy26_comparability_note": (
+                "FY26 is excluded from the 5-year series due to the demerger of HUL's Ice Cream business "
+                "into Kwality Wall's (India) Limited (Ind AS 105 Discontinued Operations)."
+            ),
+            "disclaimer": (
+                "Independent educational analysis using publicly reported HUL financial information. "
+                "Illustrative budgets and scenario outputs are not actual HUL internal management data."
+            ),
+            "payable_days_proxy_note": (
+                "Credit purchases are not separately disclosed in HUL Annual Reports; "
+                "COGS is used as a documented proxy in Payable Days = Average Trade Payables / COGS × 365."
+            ),
+            "source_url": "https://www.hul.co.in/investors/annual-reports-and-performance-highlights/annual-reports/",
+        },
+        "summary_fy25": {
+            "fiscal_year": "FY25",
+            "revenue_from_operations": float(fy25["revenue_from_operations"]),
+            "revenue_growth_pct": float(fy25["revenue_growth_pct"]),
+            "revenue_cagr_fy21_fy25_pct": cagr_pct,
+            "ebitda": float(fy25["ebitda"]),
+            "ebitda_margin_pct": float(fy25["ebitda_margin_pct"]),
+            "profit_after_tax": float(fy25["profit_after_tax"]),
+            "net_profit_margin_pct": float(fy25["net_profit_margin_pct"]),
+            "operating_cash_flow": float(fy25["operating_cash_flow"]),
+            "ocf_growth_pct": float(fy25["ocf_growth_pct"]),
+            "free_cash_flow": float(fy25["free_cash_flow"]),
+            "fcf_margin_pct": float(fy25["fcf_margin_pct"]),
+            "ocf_to_pat_ratio": float(fy25["ocf_to_pat_ratio"]),
+            "ocf_to_ebitda_ratio": float(fy25["ocf_to_ebitda_ratio"]),
+            "current_ratio": float(fy25["current_ratio"]),
+            "quick_ratio": float(fy25["quick_ratio"]),
+            "inventory_days": float(fy25["inventory_days"]),
+            "receivable_days": float(fy25["receivable_days"]),
+            "payable_days": float(fy25["payable_days"]),
+            "cash_conversion_cycle_days": float(fy25["cash_conversion_cycle_days"]),
+        },
+        "scenario_base_inputs": {
+            "base_year": "FY25",
+            "base_revenue": float(fy25["revenue_from_operations"]),
+            "base_ebitda_margin_pct": float(fy25["ebitda_margin_pct"]),
+            "base_ocf_to_ebitda": round(float(fy25["operating_cash_flow"]) / float(fy25["ebitda"]), 4),
+            "base_capex_ratio": round(float(fy25["capital_expenditure"]) / float(fy25["revenue_from_operations"]), 4),
+        },
+        "historical": [_clean_record(r) for r in metrics_df.to_dict(orient="records")],
+        "budget_variance": [_clean_record(r) for r in variance_df.to_dict(orient="records")],
+        "scenarios": [_clean_record(r) for r in scenario_df.to_dict(orient="records")],
+        "alerts": [asdict(a) for a in alerts],
+        "data_quality": dq_report,
+    }
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    return output_path
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Finance360 ETL & Validation Pipeline")
     parser.add_argument(
         "--load-db",
         action="store_true",
         help="Load validated datasets into PostgreSQL using DATABASE_URL env var.",
+    )
+    parser.add_argument(
+        "--export-dashboard",
+        action="store_true",
+        help="Export validated JSON data to dashboard/data/finance360_data.json.",
     )
     args = parser.parse_args()
 
@@ -287,6 +399,10 @@ def main() -> None:
         for issue in report["issues"]:
             print(f"  [FAIL] {issue}")
         raise SystemExit(1)
+
+    if args.export_dashboard:
+        out_path = export_dashboard_data(actuals_df, budget_df, report)
+        print(f"Dashboard JSON exported to: {out_path}")
 
     if args.load_db:
         database_url = os.getenv("DATABASE_URL")

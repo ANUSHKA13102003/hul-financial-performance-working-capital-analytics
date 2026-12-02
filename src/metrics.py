@@ -53,19 +53,32 @@ def compute_financial_metrics(actuals_df: pd.DataFrame) -> pd.DataFrame:
 
     df["revenue_growth_pct"] = (safe_divide(df["revenue_from_operations"] - prev_rev, prev_rev) * 100).round(2)
     df["expense_growth_pct"] = (safe_divide(df["total_expenses"] - prev_exp, prev_exp) * 100).round(2)
+    df["rev_vs_exp_growth_spread_pct"] = (df["revenue_growth_pct"] - df["expense_growth_pct"]).round(2)
     df["pat_growth_pct"] = (safe_divide(df["profit_after_tax"] - prev_pat, prev_pat) * 100).round(2)
     df["ebitda_margin_pct"] = (safe_divide(df["ebitda"], df["revenue_from_operations"]) * 100).round(2)
     df["net_profit_margin_pct"] = (safe_divide(df["profit_after_tax"], df["revenue_from_operations"]) * 100).round(2)
 
     # --- B. Cash Flow Quality ---
     df["free_cash_flow"] = df["operating_cash_flow"] - df["capital_expenditure"]
+    df["fcf_margin_pct"] = (safe_divide(df["free_cash_flow"], df["revenue_from_operations"]) * 100).round(2)
     df["ocf_to_pat_ratio"] = safe_divide(df["operating_cash_flow"], df["profit_after_tax"]).round(2)
+    df["ocf_to_ebitda_ratio"] = safe_divide(df["operating_cash_flow"], df["ebitda"]).round(2)
     df["fcf_to_pat_ratio"] = safe_divide(df["free_cash_flow"], df["profit_after_tax"]).round(2)
     prev_ocf = df["operating_cash_flow"].shift(1)
     df["ocf_growth_pct"] = (safe_divide(df["operating_cash_flow"] - prev_ocf, prev_ocf) * 100).round(2)
+    df["cash_divergence_flag"] = np.where(
+        prev_rev.isna() | prev_ocf.isna(),
+        "Base Year",
+        np.where(
+            (df["revenue_from_operations"] > prev_rev) & (df["operating_cash_flow"] < prev_ocf),
+            "WARNING: Revenue Up, OCF Down",
+            "Aligned",
+        ),
+    )
 
     # --- C. Liquidity ---
     df["working_capital"] = df["current_assets"] - df["current_liabilities"]
+    df["working_capital_yoy_change"] = (df["working_capital"] - df["working_capital"].shift(1)).round(2)
     df["current_ratio"] = safe_divide(df["current_assets"], df["current_liabilities"]).round(2)
     df["quick_ratio"] = safe_divide(df["current_assets"] - df["inventories"], df["current_liabilities"]).round(2)
 

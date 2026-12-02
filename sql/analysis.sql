@@ -48,6 +48,11 @@ SELECT
         (total_expenses - prev_total_expenses) / NULLIF(prev_total_expenses, 0) * 100, 2
     ) AS expense_growth_pct,
     ROUND(
+        ((revenue_from_operations - prev_revenue) / NULLIF(prev_revenue, 0) * 100)
+        - ((total_expenses - prev_total_expenses) / NULLIF(prev_total_expenses, 0) * 100),
+        2
+    ) AS rev_vs_exp_growth_spread_pct,
+    ROUND(
         (profit_after_tax - prev_pat) / NULLIF(prev_pat, 0) * 100, 2
     ) AS pat_growth_pct,
     ROUND(ebitda / NULLIF(revenue_from_operations, 0) * 100, 2) AS ebitda_margin_pct,
@@ -76,6 +81,7 @@ WITH cash_base AS (
         f.operating_cash_flow,
         f.capital_expenditure,
         (f.operating_cash_flow - f.capital_expenditure) AS free_cash_flow,
+        (f.revenue_from_operations - (f.total_expenses - f.depreciation_amortisation - f.finance_costs)) AS ebitda,
         LAG(f.revenue_from_operations) OVER (ORDER BY p.period_end_date) AS prev_revenue,
         LAG(f.operating_cash_flow)     OVER (ORDER BY p.period_end_date) AS prev_ocf
     FROM financial_actuals f
@@ -86,8 +92,10 @@ SELECT
     operating_cash_flow,
     capital_expenditure,
     free_cash_flow,
+    ROUND(free_cash_flow / NULLIF(revenue_from_operations, 0) * 100, 2) AS fcf_margin_pct,
     profit_after_tax,
     ROUND(operating_cash_flow / NULLIF(profit_after_tax, 0), 2) AS ocf_to_pat_ratio,
+    ROUND(operating_cash_flow / NULLIF(ebitda, 0), 2) AS ocf_to_ebitda_ratio,
     ROUND(free_cash_flow / NULLIF(profit_after_tax, 0), 2) AS fcf_to_pat_ratio,
     ROUND(
         (operating_cash_flow - prev_ocf) / NULLIF(prev_ocf, 0) * 100, 2
@@ -143,6 +151,7 @@ wc_days AS (
 SELECT
     fiscal_year,
     working_capital,
+    (working_capital - LAG(working_capital) OVER (ORDER BY period_end_date)) AS working_capital_yoy_change,
     current_ratio,
     quick_ratio,
     ROUND(inventory_days_raw, 1) AS inventory_days,
