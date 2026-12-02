@@ -1,79 +1,39 @@
 // =============================================================================
 // Finance360: HUL Financial Performance, Cash Flow & Working Capital Analytics
-// File: powerbi/dax_measures.dax
-// Purpose: Production-ready DAX measures for all 5 Power BI report pages.
-// Model Tables:
-//   - reporting_periods (1)  ---> (1) financial_actuals      [fiscal_year]
-//   - reporting_periods (1)  ---> (0..1) illustrative_budgets [fiscal_year]
-// Sort `reporting_periods[fiscal_year]` by `reporting_periods[period_end_date]`.
+// File: powerbi/dax_measures.dax (Synced 1:1 with Finance360.SemanticModel/model.bim)
+// Total Measures: 66
 // =============================================================================
-
-
-// -----------------------------------------------------------------------------
-// PAGE 1 & 2: EXECUTIVE OVERVIEW & PROFITABILITY
-// -----------------------------------------------------------------------------
 
 Total Revenue (₹ Cr) =
 SUM ( financial_actuals[revenue_from_operations] )
 
 Previous Year Revenue (₹ Cr) =
 VAR CurrentDate = MAX ( reporting_periods[period_end_date] )
-VAR PrevDate =
-    CALCULATE (
-        MAX ( reporting_periods[period_end_date] ),
-        FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate )
-    )
-RETURN
-    CALCULATE (
-        [Total Revenue (₹ Cr)],
-        FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate )
-    )
+VAR PrevDate = CALCULATE ( MAX ( reporting_periods[period_end_date] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate ) )
+RETURN CALCULATE ( [Total Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate ) )
 
 Revenue Growth % =
 VAR CurrentDate = MAX ( reporting_periods[period_end_date] )
-VAR CurrentRev =
-    CALCULATE (
-        [Total Revenue (₹ Cr)],
-        FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate )
-    )
+VAR CurrentRev = CALCULATE ( [Total Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate ) )
 VAR PrevRev = [Previous Year Revenue (₹ Cr)]
-RETURN
-    DIVIDE ( CurrentRev - PrevRev, PrevRev )
+RETURN DIVIDE ( CurrentRev - PrevRev, PrevRev )
 
 Total Expenses (₹ Cr) =
 SUM ( financial_actuals[total_expenses] )
 
 Previous Year Expenses (₹ Cr) =
 VAR CurrentDate = MAX ( reporting_periods[period_end_date] )
-VAR PrevDate =
-    CALCULATE (
-        MAX ( reporting_periods[period_end_date] ),
-        FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate )
-    )
-RETURN
-    CALCULATE (
-        [Total Expenses (₹ Cr)],
-        FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate )
-    )
+VAR PrevDate = CALCULATE ( MAX ( reporting_periods[period_end_date] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate ) )
+RETURN CALCULATE ( [Total Expenses (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate ) )
 
 Expense Growth % =
 VAR CurrentDate = MAX ( reporting_periods[period_end_date] )
-VAR CurrentExp =
-    CALCULATE (
-        [Total Expenses (₹ Cr)],
-        FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate )
-    )
+VAR CurrentExp = CALCULATE ( [Total Expenses (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate ) )
 VAR PrevExp = [Previous Year Expenses (₹ Cr)]
-RETURN
-    DIVIDE ( CurrentExp - PrevExp, PrevExp )
+RETURN DIVIDE ( CurrentExp - PrevExp, PrevExp )
 
 Operating Expenses Excl D&A & Finance (₹ Cr) =
-SUMX (
-    financial_actuals,
-    financial_actuals[total_expenses]
-        - financial_actuals[depreciation_amortisation]
-        - financial_actuals[finance_costs]
-)
+SUMX ( financial_actuals, financial_actuals[total_expenses] - financial_actuals[depreciation_amortisation] - financial_actuals[finance_costs] )
 
 Derived EBITDA (₹ Cr) =
 [Total Revenue (₹ Cr)] - [Operating Expenses Excl D&A & Finance (₹ Cr)]
@@ -86,11 +46,6 @@ SUM ( financial_actuals[profit_after_tax] )
 
 Net Profit Margin % =
 DIVIDE ( [Net Profit / PAT (₹ Cr)], [Total Revenue (₹ Cr)] )
-
-
-// -----------------------------------------------------------------------------
-// PAGE 1 & 4: CASH FLOW QUALITY
-// -----------------------------------------------------------------------------
 
 Operating Cash Flow (₹ Cr) =
 SUM ( financial_actuals[operating_cash_flow] )
@@ -106,228 +61,178 @@ DIVIDE ( [Operating Cash Flow (₹ Cr)], [Net Profit / PAT (₹ Cr)] )
 
 Previous Year OCF (₹ Cr) =
 VAR CurrentDate = MAX ( reporting_periods[period_end_date] )
-VAR PrevDate =
-    CALCULATE (
-        MAX ( reporting_periods[period_end_date] ),
-        FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate )
-    )
-RETURN
-    CALCULATE (
-        [Operating Cash Flow (₹ Cr)],
-        FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate )
-    )
+VAR PrevDate = CALCULATE ( MAX ( reporting_periods[period_end_date] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate ) )
+RETURN CALCULATE ( [Operating Cash Flow (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate ) )
 
 OCF Growth % =
 VAR CurrentDate = MAX ( reporting_periods[period_end_date] )
-VAR CurrentOCF =
-    CALCULATE (
-        [Operating Cash Flow (₹ Cr)],
-        FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate )
-    )
+VAR CurrentOCF = CALCULATE ( [Operating Cash Flow (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate ) )
 VAR PrevOCF = [Previous Year OCF (₹ Cr)]
-RETURN
-    DIVIDE ( CurrentOCF - PrevOCF, PrevOCF )
-
-
-// -----------------------------------------------------------------------------
-// PAGE 3: ILLUSTRATIVE BUDGET VS. ACTUAL VARIANCE
-// Note: Budget figures are illustrative assumptions — NOT actual HUL budgets.
-// -----------------------------------------------------------------------------
+RETURN DIVIDE ( CurrentOCF - PrevOCF, PrevOCF )
 
 Budget Revenue (₹ Cr) =
 SUM ( illustrative_budgets[budget_revenue] )
 
 Revenue Variance (₹ Cr) =
-[Total Revenue (₹ Cr)] - [Budget Revenue (₹ Cr)]
+VAR TargetDate = MAX ( reporting_periods[period_end_date] )
+VAR ActVal = CALCULATE ( [Total Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
+VAR BudVal = CALCULATE ( [Budget Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
+RETURN IF ( ISBLANK ( BudVal ), BLANK (), ActVal - BudVal )
 
 Revenue Variance % =
-DIVIDE ( [Revenue Variance (₹ Cr)], [Budget Revenue (₹ Cr)] )
+VAR TargetDate = MAX ( reporting_periods[period_end_date] )
+VAR BudVal = CALCULATE ( [Budget Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
+RETURN IF ( ISBLANK ( BudVal ), BLANK (), DIVIDE ( [Revenue Variance (₹ Cr)], BudVal ) )
 
 Revenue Variance Status =
-IF (
-    ISBLANK ( [Budget Revenue (₹ Cr)] ),
-    BLANK (),
-    IF ( [Revenue Variance (₹ Cr)] >= 0, "Favourable", "Unfavourable" )
-)
+IF ( ISBLANK ( [Revenue Variance (₹ Cr)] ), BLANK (), IF ( [Revenue Variance (₹ Cr)] >= 0, "Favourable", "Unfavourable" ) )
 
 Budget OpEx (₹ Cr) =
 SUM ( illustrative_budgets[budget_operating_expenses] )
 
 OpEx Variance (₹ Cr) =
-[Operating Expenses Excl D&A & Finance (₹ Cr)] - [Budget OpEx (₹ Cr)]
+VAR TargetDate = MAX ( reporting_periods[period_end_date] )
+VAR ActVal = CALCULATE ( [Operating Expenses Excl D&A & Finance (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
+VAR BudVal = CALCULATE ( [Budget OpEx (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
+RETURN IF ( ISBLANK ( BudVal ), BLANK (), ActVal - BudVal )
 
 OpEx Variance % =
-DIVIDE ( [OpEx Variance (₹ Cr)], [Budget OpEx (₹ Cr)] )
+VAR TargetDate = MAX ( reporting_periods[period_end_date] )
+VAR BudVal = CALCULATE ( [Budget OpEx (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
+RETURN IF ( ISBLANK ( BudVal ), BLANK (), DIVIDE ( [OpEx Variance (₹ Cr)], BudVal ) )
 
 OpEx Variance Status =
-// Lower actual expense than budget is Favourable
-IF (
-    ISBLANK ( [Budget OpEx (₹ Cr)] ),
-    BLANK (),
-    IF ( [OpEx Variance (₹ Cr)] <= 0, "Favourable", "Unfavourable" )
-)
+IF ( ISBLANK ( [OpEx Variance (₹ Cr)] ), BLANK (), IF ( [OpEx Variance (₹ Cr)] <= 0, "Favourable", "Unfavourable" ) )
 
 Budget EBITDA (₹ Cr) =
 SUM ( illustrative_budgets[budget_ebitda] )
 
 EBITDA Variance (₹ Cr) =
-[Derived EBITDA (₹ Cr)] - [Budget EBITDA (₹ Cr)]
+VAR TargetDate = MAX ( reporting_periods[period_end_date] )
+VAR ActVal = CALCULATE ( [Derived EBITDA (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
+VAR BudVal = CALCULATE ( [Budget EBITDA (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
+RETURN IF ( ISBLANK ( BudVal ), BLANK (), ActVal - BudVal )
 
 EBITDA Variance % =
-DIVIDE ( [EBITDA Variance (₹ Cr)], [Budget EBITDA (₹ Cr)] )
+VAR TargetDate = MAX ( reporting_periods[period_end_date] )
+VAR BudVal = CALCULATE ( [Budget EBITDA (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
+RETURN IF ( ISBLANK ( BudVal ), BLANK (), DIVIDE ( [EBITDA Variance (₹ Cr)], BudVal ) )
 
 EBITDA Variance Status =
-IF (
-    ISBLANK ( [Budget EBITDA (₹ Cr)] ),
-    BLANK (),
-    IF ( [EBITDA Variance (₹ Cr)] >= 0, "Favourable", "Unfavourable" )
-)
+IF ( ISBLANK ( [EBITDA Variance (₹ Cr)] ), BLANK (), IF ( [EBITDA Variance (₹ Cr)] >= 0, "Favourable", "Unfavourable" ) )
 
 Budget OCF (₹ Cr) =
 SUM ( illustrative_budgets[budget_operating_cash_flow] )
 
 OCF Variance (₹ Cr) =
-[Operating Cash Flow (₹ Cr)] - [Budget OCF (₹ Cr)]
+VAR TargetDate = MAX ( reporting_periods[period_end_date] )
+VAR ActVal = CALCULATE ( [Operating Cash Flow (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
+VAR BudVal = CALCULATE ( [Budget OCF (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
+RETURN IF ( ISBLANK ( BudVal ), BLANK (), ActVal - BudVal )
+
+OCF Variance % =
+VAR TargetDate = MAX ( reporting_periods[period_end_date] )
+VAR BudVal = CALCULATE ( [Budget OCF (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
+RETURN IF ( ISBLANK ( BudVal ), BLANK (), DIVIDE ( [OCF Variance (₹ Cr)], BudVal ) )
 
 OCF Variance Status =
-IF (
-    ISBLANK ( [Budget OCF (₹ Cr)] ),
-    BLANK (),
-    IF ( [OCF Variance (₹ Cr)] >= 0, "Favourable", "Unfavourable" )
-)
+IF ( ISBLANK ( [OCF Variance (₹ Cr)] ), BLANK (), IF ( [OCF Variance (₹ Cr)] >= 0, "Favourable", "Unfavourable" ) )
 
+Current Assets (₹ Cr) =
+VAR TargetDate = MAX ( reporting_periods[period_end_date] )
+RETURN CALCULATE ( SUM ( financial_actuals[current_assets] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
 
-// -----------------------------------------------------------------------------
-// PAGE 4: LIQUIDITY & WORKING CAPITAL EFFICIENCY
-// Uses 2-point average balances (Opening + Closing) / 2; returns BLANK for FY21.
-// COGS is used as a documented proxy for Credit Purchases in Payable Days.
-// -----------------------------------------------------------------------------
+Current Liabilities (₹ Cr) =
+VAR TargetDate = MAX ( reporting_periods[period_end_date] )
+RETURN CALCULATE ( SUM ( financial_actuals[current_liabilities] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
 
 Working Capital (₹ Cr) =
-SUM ( financial_actuals[current_assets] ) - SUM ( financial_actuals[current_liabilities] )
+[Current Assets (₹ Cr)] - [Current Liabilities (₹ Cr)]
 
 Current Ratio =
-DIVIDE (
-    SUM ( financial_actuals[current_assets] ),
-    SUM ( financial_actuals[current_liabilities] )
-)
+DIVIDE ( [Current Assets (₹ Cr)], [Current Liabilities (₹ Cr)] )
 
 Quick Ratio =
-DIVIDE (
-    SUM ( financial_actuals[current_assets] ) - SUM ( financial_actuals[inventories] ),
-    SUM ( financial_actuals[current_liabilities] )
-)
+VAR TargetDate = MAX ( reporting_periods[period_end_date] )
+VAR CloseInv = CALCULATE ( SUM ( financial_actuals[inventories] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
+RETURN DIVIDE ( [Current Assets (₹ Cr)] - CloseInv, [Current Liabilities (₹ Cr)] )
 
 COGS (₹ Cr) =
-SUMX (
-    financial_actuals,
-    financial_actuals[cost_of_materials_consumed]
-        + financial_actuals[purchases_of_stock_in_trade]
-        + financial_actuals[changes_in_inventories]
-)
+SUMX ( financial_actuals, financial_actuals[cost_of_materials_consumed] + financial_actuals[purchases_of_stock_in_trade] + financial_actuals[changes_in_inventories] )
 
 Average Inventories (₹ Cr) =
 VAR CurrentDate = MAX ( reporting_periods[period_end_date] )
-VAR PrevDate =
-    CALCULATE (
-        MAX ( reporting_periods[period_end_date] ),
-        FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate )
-    )
-VAR OpenInv =
-    CALCULATE (
-        SUM ( financial_actuals[inventories] ),
-        FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate )
-    )
-VAR CloseInv = SUM ( financial_actuals[inventories] )
-RETURN
-    IF ( ISBLANK ( OpenInv ), BLANK (), ( OpenInv + CloseInv ) / 2 )
+VAR PrevDate = CALCULATE ( MAX ( reporting_periods[period_end_date] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate ) )
+VAR OpenInv = CALCULATE ( SUM ( financial_actuals[inventories] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate ) )
+VAR CloseInv = CALCULATE ( SUM ( financial_actuals[inventories] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate ) )
+RETURN IF ( ISBLANK ( OpenInv ), BLANK (), ( OpenInv + CloseInv ) / 2 )
 
 Inventory Days (DIO) =
-DIVIDE ( [Average Inventories (₹ Cr)], [COGS (₹ Cr)] ) * 365
+VAR CurrentDate = MAX ( reporting_periods[period_end_date] )
+VAR PeriodCOGS = CALCULATE ( [COGS (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate ) )
+RETURN DIVIDE ( [Average Inventories (₹ Cr)], PeriodCOGS ) * 365
 
 Average Receivables (₹ Cr) =
 VAR CurrentDate = MAX ( reporting_periods[period_end_date] )
-VAR PrevDate =
-    CALCULATE (
-        MAX ( reporting_periods[period_end_date] ),
-        FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate )
-    )
-VAR OpenRec =
-    CALCULATE (
-        SUM ( financial_actuals[trade_receivables] ),
-        FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate )
-    )
-VAR CloseRec = SUM ( financial_actuals[trade_receivables] )
-RETURN
-    IF ( ISBLANK ( OpenRec ), BLANK (), ( OpenRec + CloseRec ) / 2 )
+VAR PrevDate = CALCULATE ( MAX ( reporting_periods[period_end_date] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate ) )
+VAR OpenRec = CALCULATE ( SUM ( financial_actuals[trade_receivables] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate ) )
+VAR CloseRec = CALCULATE ( SUM ( financial_actuals[trade_receivables] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate ) )
+RETURN IF ( ISBLANK ( OpenRec ), BLANK (), ( OpenRec + CloseRec ) / 2 )
 
 Receivable Days (DSO) =
-DIVIDE ( [Average Receivables (₹ Cr)], [Total Revenue (₹ Cr)] ) * 365
+VAR CurrentDate = MAX ( reporting_periods[period_end_date] )
+VAR PeriodRev = CALCULATE ( [Total Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate ) )
+RETURN DIVIDE ( [Average Receivables (₹ Cr)], PeriodRev ) * 365
 
 Average Payables (₹ Cr) =
 VAR CurrentDate = MAX ( reporting_periods[period_end_date] )
-VAR PrevDate =
-    CALCULATE (
-        MAX ( reporting_periods[period_end_date] ),
-        FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate )
-    )
-VAR OpenPay =
-    CALCULATE (
-        SUM ( financial_actuals[trade_payables] ),
-        FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate )
-    )
-VAR ClosePay = SUM ( financial_actuals[trade_payables] )
-RETURN
-    IF ( ISBLANK ( OpenPay ), BLANK (), ( OpenPay + ClosePay ) / 2 )
+VAR PrevDate = CALCULATE ( MAX ( reporting_periods[period_end_date] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate ) )
+VAR OpenPay = CALCULATE ( SUM ( financial_actuals[trade_payables] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate ) )
+VAR ClosePay = CALCULATE ( SUM ( financial_actuals[trade_payables] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate ) )
+RETURN IF ( ISBLANK ( OpenPay ), BLANK (), ( OpenPay + ClosePay ) / 2 )
 
 Payable Days (DPO) =
-DIVIDE ( [Average Payables (₹ Cr)], [COGS (₹ Cr)] ) * 365
+VAR CurrentDate = MAX ( reporting_periods[period_end_date] )
+VAR PeriodCOGS = CALCULATE ( [COGS (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate ) )
+RETURN DIVIDE ( [Average Payables (₹ Cr)], PeriodCOGS ) * 365
 
 Cash Conversion Cycle (Days) =
-IF (
-    ISBLANK ( [Inventory Days (DIO)] ) || ISBLANK ( [Receivable Days (DSO)] ) || ISBLANK ( [Payable Days (DPO)] ),
-    BLANK (),
-    [Inventory Days (DIO)] + [Receivable Days (DSO)] - [Payable Days (DPO)]
-)
-
-
-// -----------------------------------------------------------------------------
-// PAGE 5: MANAGEMENT INTELLIGENCE (EARLY WARNING SIGNALS)
-// -----------------------------------------------------------------------------
+IF ( ISBLANK ( [Inventory Days (DIO)] ) || ISBLANK ( [Receivable Days (DSO)] ) || ISBLANK ( [Payable Days (DPO)] ), BLANK (), [Inventory Days (DIO)] + [Receivable Days (DSO)] - [Payable Days (DPO)] )
 
 Cash Flow Divergence Flag =
-IF (
-    ISBLANK ( [Revenue Growth %] ) || ISBLANK ( [OCF Growth %] ),
-    "Base Year",
-    IF (
-        [Revenue Growth %] > 0 && [OCF Growth %] < 0,
-        "HIGH ALERT: Revenue Up, OCF Down",
-        "Aligned"
-    )
-)
+IF ( ISBLANK ( [Revenue Growth %] ) || ISBLANK ( [OCF Growth %] ), "Base Year", IF ( [Revenue Growth %] > 0 && [OCF Growth %] < 0, "HIGH ALERT: Rev Up, OCF Down", "Aligned" ) )
 
 Cost Leverage Signal =
-IF (
-    ISBLANK ( [Revenue Growth %] ) || ISBLANK ( [Expense Growth %] ),
-    "Base Year",
-    IF (
-        [Expense Growth %] > [Revenue Growth %],
-        "Expenses Outpaced Revenue",
-        "Positive Leverage"
-    )
-)
+IF ( ISBLANK ( [Revenue Growth %] ) || ISBLANK ( [Expense Growth %] ), "Base Year", IF ( [Expense Growth %] > [Revenue Growth %], "Expenses Outpaced Revenue", "Positive Leverage" ) )
 
+Latest FY25 Revenue (₹ Cr) =
+CALCULATE ( [Total Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[fiscal_year] = "FY25" ) )
 
-// -----------------------------------------------------------------------------
-// EXECUTIVE OVERVIEW — LATEST / SELECTED YEAR SNAPSHOT KPIs (DEFAULTS TO FY25)
-// Prevents multi-year summation on headline KPI cards when no slicer is active.
-// -----------------------------------------------------------------------------
+Latest FY25 EBITDA Margin % =
+CALCULATE ( [EBITDA Margin %], FILTER ( ALL ( reporting_periods ), reporting_periods[fiscal_year] = "FY25" ) )
+
+Latest FY25 OCF to EBITDA =
+DIVIDE ( CALCULATE ( [Operating Cash Flow (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[fiscal_year] = "FY25" ) ), CALCULATE ( [Derived EBITDA (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[fiscal_year] = "FY25" ) ) )
+
+Latest FY25 CapEx Ratio =
+DIVIDE ( CALCULATE ( [Capital Expenditure (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[fiscal_year] = "FY25" ) ), [Latest FY25 Revenue (₹ Cr)] )
+
+Scenario Projected Revenue (₹ Cr) =
+[Latest FY25 Revenue (₹ Cr)] * ( 1 + SELECTEDVALUE ( scenario_assumptions[rev_growth_pct], 0 ) )
+
+Scenario Projected EBITDA (₹ Cr) =
+[Scenario Projected Revenue (₹ Cr)] * ( [Latest FY25 EBITDA Margin %] + SELECTEDVALUE ( scenario_assumptions[margin_delta_bps], 0 ) / 10000 )
+
+Scenario Projected OCF (₹ Cr) =
+[Scenario Projected EBITDA (₹ Cr)] * [Latest FY25 OCF to EBITDA] * ( 1 + SELECTEDVALUE ( scenario_assumptions[ocf_conv_delta_pct], 0 ) )
+
+Scenario Projected FCF (₹ Cr) =
+[Scenario Projected OCF (₹ Cr)] - ( [Scenario Projected Revenue (₹ Cr)] * [Latest FY25 CapEx Ratio] )
 
 FY21–FY25 Revenue CAGR % =
 VAR StartRev = CALCULATE ( [Total Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[fiscal_year] = "FY21" ) )
 VAR EndRev = CALCULATE ( [Total Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[fiscal_year] = "FY25" ) )
-RETURN
-    IF ( ISBLANK ( StartRev ) || StartRev <= 0, BLANK (), POWER ( DIVIDE ( EndRev, StartRev ), 0.25 ) - 1 )
+RETURN IF ( ISBLANK ( StartRev ) || StartRev <= 0, BLANK (), POWER ( DIVIDE ( EndRev, StartRev ), 0.25 ) - 1 )
 
 Executive Revenue (₹ Cr) =
 VAR TargetDate = MAX ( reporting_periods[period_end_date] )
@@ -356,3 +261,11 @@ RETURN CALCULATE ( [Current Ratio], FILTER ( ALL ( reporting_periods ), reportin
 Executive CCC (Days) =
 VAR TargetDate = MAX ( reporting_periods[period_end_date] )
 RETURN CALCULATE ( [Cash Conversion Cycle (Days)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
+
+Executive EBITDA Margin % =
+VAR TargetDate = MAX ( reporting_periods[period_end_date] )
+RETURN CALCULATE ( [EBITDA Margin %], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
+
+Executive PAT Margin % =
+VAR TargetDate = MAX ( reporting_periods[period_end_date] )
+RETURN CALCULATE ( [Net Profit Margin %], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )

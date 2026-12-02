@@ -461,17 +461,17 @@
           },
           {
             "name": "Revenue Variance (₹ Cr)",
-            "expression": "[Total Revenue (₹ Cr)] - [Budget Revenue (₹ Cr)]",
+            "expression": "VAR TargetDate = MAX ( reporting_periods[period_end_date] )\nVAR ActVal = CALCULATE ( [Total Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )\nVAR BudVal = CALCULATE ( [Budget Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )\nRETURN IF ( ISBLANK ( BudVal ), BLANK (), ActVal - BudVal )",
             "formatString": "+₹#,0;-₹#,0;₹0"
           },
           {
             "name": "Revenue Variance %",
-            "expression": "DIVIDE ( [Revenue Variance (₹ Cr)], [Budget Revenue (₹ Cr)] )",
+            "expression": "VAR TargetDate = MAX ( reporting_periods[period_end_date] )\nVAR BudVal = CALCULATE ( [Budget Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )\nRETURN IF ( ISBLANK ( BudVal ), BLANK (), DIVIDE ( [Revenue Variance (₹ Cr)], BudVal ) )",
             "formatString": "+0.00%;-0.00%;0.00%"
           },
           {
             "name": "Revenue Variance Status",
-            "expression": "IF ( ISBLANK ( [Budget Revenue (₹ Cr)] ), BLANK (), IF ( [Revenue Variance (₹ Cr)] >= 0, \"Favourable\", \"Unfavourable\" ) )"
+            "expression": "IF ( ISBLANK ( [Revenue Variance (₹ Cr)] ), BLANK (), IF ( [Revenue Variance (₹ Cr)] >= 0, \"Favourable\", \"Unfavourable\" ) )"
           },
           {
             "name": "Budget OpEx (₹ Cr)",
@@ -480,17 +480,17 @@
           },
           {
             "name": "OpEx Variance (₹ Cr)",
-            "expression": "[Operating Expenses Excl D&A & Finance (₹ Cr)] - [Budget OpEx (₹ Cr)]",
+            "expression": "VAR TargetDate = MAX ( reporting_periods[period_end_date] )\nVAR ActVal = CALCULATE ( [Operating Expenses Excl D&A & Finance (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )\nVAR BudVal = CALCULATE ( [Budget OpEx (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )\nRETURN IF ( ISBLANK ( BudVal ), BLANK (), ActVal - BudVal )",
             "formatString": "+₹#,0;-₹#,0;₹0"
           },
           {
             "name": "OpEx Variance %",
-            "expression": "DIVIDE ( [OpEx Variance (₹ Cr)], [Budget OpEx (₹ Cr)] )",
+            "expression": "VAR TargetDate = MAX ( reporting_periods[period_end_date] )\nVAR BudVal = CALCULATE ( [Budget OpEx (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )\nRETURN IF ( ISBLANK ( BudVal ), BLANK (), DIVIDE ( [OpEx Variance (₹ Cr)], BudVal ) )",
             "formatString": "+0.00%;-0.00%;0.00%"
           },
           {
             "name": "OpEx Variance Status",
-            "expression": "IF ( ISBLANK ( [Budget OpEx (₹ Cr)] ), BLANK (), IF ( [OpEx Variance (₹ Cr)] <= 0, \"Favourable\", \"Unfavourable\" ) )"
+            "expression": "IF ( ISBLANK ( [OpEx Variance (₹ Cr)] ), BLANK (), IF ( [OpEx Variance (₹ Cr)] <= 0, \"Favourable\", \"Unfavourable\" ) )"
           },
           {
             "name": "Budget EBITDA (₹ Cr)",
@@ -499,17 +499,17 @@
           },
           {
             "name": "EBITDA Variance (₹ Cr)",
-            "expression": "[Derived EBITDA (₹ Cr)] - [Budget EBITDA (₹ Cr)]",
+            "expression": "VAR TargetDate = MAX ( reporting_periods[period_end_date] )\nVAR ActVal = CALCULATE ( [Derived EBITDA (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )\nVAR BudVal = CALCULATE ( [Budget EBITDA (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )\nRETURN IF ( ISBLANK ( BudVal ), BLANK (), ActVal - BudVal )",
             "formatString": "+₹#,0;-₹#,0;₹0"
           },
           {
             "name": "EBITDA Variance %",
-            "expression": "DIVIDE ( [EBITDA Variance (₹ Cr)], [Budget EBITDA (₹ Cr)] )",
+            "expression": "VAR TargetDate = MAX ( reporting_periods[period_end_date] )\nVAR BudVal = CALCULATE ( [Budget EBITDA (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )\nRETURN IF ( ISBLANK ( BudVal ), BLANK (), DIVIDE ( [EBITDA Variance (₹ Cr)], BudVal ) )",
             "formatString": "+0.00%;-0.00%;0.00%"
           },
           {
             "name": "EBITDA Variance Status",
-            "expression": "IF ( ISBLANK ( [Budget EBITDA (₹ Cr)] ), BLANK (), IF ( [EBITDA Variance (₹ Cr)] >= 0, \"Favourable\", \"Unfavourable\" ) )"
+            "expression": "IF ( ISBLANK ( [EBITDA Variance (₹ Cr)] ), BLANK (), IF ( [EBITDA Variance (₹ Cr)] >= 0, \"Favourable\", \"Unfavourable\" ) )"
           },
           {
             "name": "Budget OCF (₹ Cr)",
@@ -518,26 +518,26 @@
           },
           {
             "name": "OCF Variance (₹ Cr)",
-            "expression": "[Operating Cash Flow (₹ Cr)] - [Budget OCF (₹ Cr)]",
+            "expression": "VAR TargetDate = MAX ( reporting_periods[period_end_date] )\nVAR ActVal = CALCULATE ( [Operating Cash Flow (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )\nVAR BudVal = CALCULATE ( [Budget OCF (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )\nRETURN IF ( ISBLANK ( BudVal ), BLANK (), ActVal - BudVal )",
             "formatString": "+₹#,0;-₹#,0;₹0"
           },
           {
             "name": "OCF Variance %",
-            "expression": "DIVIDE ( [OCF Variance (₹ Cr)], [Budget OCF (₹ Cr)] )",
+            "expression": "VAR TargetDate = MAX ( reporting_periods[period_end_date] )\nVAR BudVal = CALCULATE ( [Budget OCF (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )\nRETURN IF ( ISBLANK ( BudVal ), BLANK (), DIVIDE ( [OCF Variance (₹ Cr)], BudVal ) )",
             "formatString": "+0.00%;-0.00%;0.00%"
           },
           {
             "name": "OCF Variance Status",
-            "expression": "IF ( ISBLANK ( [Budget OCF (₹ Cr)] ), BLANK (), IF ( [OCF Variance (₹ Cr)] >= 0, \"Favourable\", \"Unfavourable\" ) )"
+            "expression": "IF ( ISBLANK ( [OCF Variance (₹ Cr)] ), BLANK (), IF ( [OCF Variance (₹ Cr)] >= 0, \"Favourable\", \"Unfavourable\" ) )"
           },
           {
             "name": "Current Assets (₹ Cr)",
-            "expression": "SUM ( financial_actuals[current_assets] )",
+            "expression": "VAR TargetDate = MAX ( reporting_periods[period_end_date] )\nRETURN CALCULATE ( SUM ( financial_actuals[current_assets] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )",
             "formatString": "₹#,0"
           },
           {
             "name": "Current Liabilities (₹ Cr)",
-            "expression": "SUM ( financial_actuals[current_liabilities] )",
+            "expression": "VAR TargetDate = MAX ( reporting_periods[period_end_date] )\nRETURN CALCULATE ( SUM ( financial_actuals[current_liabilities] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )",
             "formatString": "₹#,0"
           },
           {
@@ -552,7 +552,7 @@
           },
           {
             "name": "Quick Ratio",
-            "expression": "DIVIDE ( [Current Assets (₹ Cr)] - SUM ( financial_actuals[inventories] ), [Current Liabilities (₹ Cr)] )",
+            "expression": "VAR TargetDate = MAX ( reporting_periods[period_end_date] )\nVAR CloseInv = CALCULATE ( SUM ( financial_actuals[inventories] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )\nRETURN DIVIDE ( [Current Assets (₹ Cr)] - CloseInv, [Current Liabilities (₹ Cr)] )",
             "formatString": "0.00\"x\""
           },
           {
@@ -562,32 +562,32 @@
           },
           {
             "name": "Average Inventories (₹ Cr)",
-            "expression": "VAR CurrentDate = MAX ( reporting_periods[period_end_date] )\nVAR PrevDate = CALCULATE ( MAX ( reporting_periods[period_end_date] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate ) )\nVAR OpenInv = CALCULATE ( SUM ( financial_actuals[inventories] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate ) )\nVAR CloseInv = SUM ( financial_actuals[inventories] )\nRETURN IF ( ISBLANK ( OpenInv ), BLANK (), ( OpenInv + CloseInv ) / 2 )",
+            "expression": "VAR CurrentDate = MAX ( reporting_periods[period_end_date] )\nVAR PrevDate = CALCULATE ( MAX ( reporting_periods[period_end_date] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate ) )\nVAR OpenInv = CALCULATE ( SUM ( financial_actuals[inventories] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate ) )\nVAR CloseInv = CALCULATE ( SUM ( financial_actuals[inventories] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate ) )\nRETURN IF ( ISBLANK ( OpenInv ), BLANK (), ( OpenInv + CloseInv ) / 2 )",
             "formatString": "₹#,0"
           },
           {
             "name": "Inventory Days (DIO)",
-            "expression": "DIVIDE ( [Average Inventories (₹ Cr)], [COGS (₹ Cr)] ) * 365",
+            "expression": "VAR CurrentDate = MAX ( reporting_periods[period_end_date] )\nVAR PeriodCOGS = CALCULATE ( [COGS (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate ) )\nRETURN DIVIDE ( [Average Inventories (₹ Cr)], PeriodCOGS ) * 365",
             "formatString": "0.0"
           },
           {
             "name": "Average Receivables (₹ Cr)",
-            "expression": "VAR CurrentDate = MAX ( reporting_periods[period_end_date] )\nVAR PrevDate = CALCULATE ( MAX ( reporting_periods[period_end_date] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate ) )\nVAR OpenRec = CALCULATE ( SUM ( financial_actuals[trade_receivables] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate ) )\nVAR CloseRec = SUM ( financial_actuals[trade_receivables] )\nRETURN IF ( ISBLANK ( OpenRec ), BLANK (), ( OpenRec + CloseRec ) / 2 )",
+            "expression": "VAR CurrentDate = MAX ( reporting_periods[period_end_date] )\nVAR PrevDate = CALCULATE ( MAX ( reporting_periods[period_end_date] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate ) )\nVAR OpenRec = CALCULATE ( SUM ( financial_actuals[trade_receivables] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate ) )\nVAR CloseRec = CALCULATE ( SUM ( financial_actuals[trade_receivables] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate ) )\nRETURN IF ( ISBLANK ( OpenRec ), BLANK (), ( OpenRec + CloseRec ) / 2 )",
             "formatString": "₹#,0"
           },
           {
             "name": "Receivable Days (DSO)",
-            "expression": "DIVIDE ( [Average Receivables (₹ Cr)], [Total Revenue (₹ Cr)] ) * 365",
+            "expression": "VAR CurrentDate = MAX ( reporting_periods[period_end_date] )\nVAR PeriodRev = CALCULATE ( [Total Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate ) )\nRETURN DIVIDE ( [Average Receivables (₹ Cr)], PeriodRev ) * 365",
             "formatString": "0.0"
           },
           {
             "name": "Average Payables (₹ Cr)",
-            "expression": "VAR CurrentDate = MAX ( reporting_periods[period_end_date] )\nVAR PrevDate = CALCULATE ( MAX ( reporting_periods[period_end_date] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate ) )\nVAR OpenPay = CALCULATE ( SUM ( financial_actuals[trade_payables] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate ) )\nVAR ClosePay = SUM ( financial_actuals[trade_payables] )\nRETURN IF ( ISBLANK ( OpenPay ), BLANK (), ( OpenPay + ClosePay ) / 2 )",
+            "expression": "VAR CurrentDate = MAX ( reporting_periods[period_end_date] )\nVAR PrevDate = CALCULATE ( MAX ( reporting_periods[period_end_date] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate ) )\nVAR OpenPay = CALCULATE ( SUM ( financial_actuals[trade_payables] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate ) )\nVAR ClosePay = CALCULATE ( SUM ( financial_actuals[trade_payables] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate ) )\nRETURN IF ( ISBLANK ( OpenPay ), BLANK (), ( OpenPay + ClosePay ) / 2 )",
             "formatString": "₹#,0"
           },
           {
             "name": "Payable Days (DPO)",
-            "expression": "DIVIDE ( [Average Payables (₹ Cr)], [COGS (₹ Cr)] ) * 365",
+            "expression": "VAR CurrentDate = MAX ( reporting_periods[period_end_date] )\nVAR PeriodCOGS = CALCULATE ( [COGS (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate ) )\nRETURN DIVIDE ( [Average Payables (₹ Cr)], PeriodCOGS ) * 365",
             "formatString": "0.0"
           },
           {
@@ -682,6 +682,16 @@
             "name": "Executive CCC (Days)",
             "expression": "VAR TargetDate = MAX ( reporting_periods[period_end_date] )\nRETURN CALCULATE ( [Cash Conversion Cycle (Days)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )",
             "formatString": "0.0"
+          },
+          {
+            "name": "Executive EBITDA Margin %",
+            "expression": "VAR TargetDate = MAX ( reporting_periods[period_end_date] )\nRETURN CALCULATE ( [EBITDA Margin %], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Executive PAT Margin %",
+            "expression": "VAR TargetDate = MAX ( reporting_periods[period_end_date] )\nRETURN CALCULATE ( [Net Profit Margin %], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )",
+            "formatString": "0.00%"
           }
         ],
         "partitions": [
