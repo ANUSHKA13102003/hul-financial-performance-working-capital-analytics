@@ -1,0 +1,687 @@
+{
+  "name": "Finance360Model",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "reporting_periods",
+        "columns": [
+          {
+            "name": "fiscal_year",
+            "dataType": "string",
+            "sourceColumn": "fiscal_year",
+            "sortByColumn": "period_end_date"
+          },
+          {
+            "name": "period_end_date",
+            "dataType": "dateTime",
+            "sourceColumn": "period_end_date",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "reporting_basis",
+            "dataType": "string",
+            "sourceColumn": "reporting_basis"
+          },
+          {
+            "name": "unit",
+            "dataType": "string",
+            "sourceColumn": "unit"
+          },
+          {
+            "name": "source_document",
+            "dataType": "string",
+            "sourceColumn": "source_document"
+          },
+          {
+            "name": "source_url",
+            "dataType": "string",
+            "sourceColumn": "source_url"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "reporting_periods",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"E:\\FINANCE360\\data\\hul_financials.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Selected = Table.SelectColumns(Promoted, {\"fiscal_year\", \"period_end_date\", \"reporting_basis\", \"unit\", \"source_document\", \"source_url\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"fiscal_year\", type text}, {\"period_end_date\", type date}, {\"reporting_basis\", type text}, {\"unit\", type text}, {\"source_document\", type text}, {\"source_url\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "financial_actuals",
+        "columns": [
+          {
+            "name": "fiscal_year",
+            "dataType": "string",
+            "sourceColumn": "fiscal_year"
+          },
+          {
+            "name": "revenue_from_operations",
+            "dataType": "double",
+            "sourceColumn": "revenue_from_operations",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "other_income",
+            "dataType": "double",
+            "sourceColumn": "other_income",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "cost_of_materials_consumed",
+            "dataType": "double",
+            "sourceColumn": "cost_of_materials_consumed",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "purchases_of_stock_in_trade",
+            "dataType": "double",
+            "sourceColumn": "purchases_of_stock_in_trade",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "changes_in_inventories",
+            "dataType": "double",
+            "sourceColumn": "changes_in_inventories",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "employee_benefits_expense",
+            "dataType": "double",
+            "sourceColumn": "employee_benefits_expense",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "depreciation_amortisation",
+            "dataType": "double",
+            "sourceColumn": "depreciation_amortisation",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "finance_costs",
+            "dataType": "double",
+            "sourceColumn": "finance_costs",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "total_expenses",
+            "dataType": "double",
+            "sourceColumn": "total_expenses",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "profit_before_tax",
+            "dataType": "double",
+            "sourceColumn": "profit_before_tax",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "profit_after_tax",
+            "dataType": "double",
+            "sourceColumn": "profit_after_tax",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "cash_and_cash_equivalents",
+            "dataType": "double",
+            "sourceColumn": "cash_and_cash_equivalents",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "inventories",
+            "dataType": "double",
+            "sourceColumn": "inventories",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "trade_receivables",
+            "dataType": "double",
+            "sourceColumn": "trade_receivables",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "trade_payables",
+            "dataType": "double",
+            "sourceColumn": "trade_payables",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "current_assets",
+            "dataType": "double",
+            "sourceColumn": "current_assets",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "current_liabilities",
+            "dataType": "double",
+            "sourceColumn": "current_liabilities",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "total_assets",
+            "dataType": "double",
+            "sourceColumn": "total_assets",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "borrowings",
+            "dataType": "double",
+            "sourceColumn": "borrowings",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "lease_liabilities",
+            "dataType": "double",
+            "sourceColumn": "lease_liabilities",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "total_equity",
+            "dataType": "double",
+            "sourceColumn": "total_equity",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "operating_cash_flow",
+            "dataType": "double",
+            "sourceColumn": "operating_cash_flow",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "investing_cash_flow",
+            "dataType": "double",
+            "sourceColumn": "investing_cash_flow",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "financing_cash_flow",
+            "dataType": "double",
+            "sourceColumn": "financing_cash_flow",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "capital_expenditure",
+            "dataType": "double",
+            "sourceColumn": "capital_expenditure",
+            "summarizeBy": "sum"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "financial_actuals",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"E:\\FINANCE360\\data\\hul_financials.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Selected = Table.SelectColumns(Promoted, {\"fiscal_year\", \"revenue_from_operations\", \"other_income\", \"cost_of_materials_consumed\", \"purchases_of_stock_in_trade\", \"changes_in_inventories\", \"employee_benefits_expense\", \"depreciation_amortisation\", \"finance_costs\", \"total_expenses\", \"profit_before_tax\", \"profit_after_tax\", \"cash_and_cash_equivalents\", \"inventories\", \"trade_receivables\", \"trade_payables\", \"current_assets\", \"current_liabilities\", \"total_assets\", \"borrowings\", \"lease_liabilities\", \"total_equity\", \"operating_cash_flow\", \"investing_cash_flow\", \"financing_cash_flow\", \"capital_expenditure\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"fiscal_year\", type text}, {\"revenue_from_operations\", type number}, {\"other_income\", type number}, {\"cost_of_materials_consumed\", type number}, {\"purchases_of_stock_in_trade\", type number}, {\"changes_in_inventories\", type number}, {\"employee_benefits_expense\", type number}, {\"depreciation_amortisation\", type number}, {\"finance_costs\", type number}, {\"total_expenses\", type number}, {\"profit_before_tax\", type number}, {\"profit_after_tax\", type number}, {\"cash_and_cash_equivalents\", type number}, {\"inventories\", type number}, {\"trade_receivables\", type number}, {\"trade_payables\", type number}, {\"current_assets\", type number}, {\"current_liabilities\", type number}, {\"total_assets\", type number}, {\"borrowings\", type number}, {\"lease_liabilities\", type number}, {\"total_equity\", type number}, {\"operating_cash_flow\", type number}, {\"investing_cash_flow\", type number}, {\"financing_cash_flow\", type number}, {\"capital_expenditure\", type number}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "illustrative_budgets",
+        "columns": [
+          {
+            "name": "fiscal_year",
+            "dataType": "string",
+            "sourceColumn": "fiscal_year"
+          },
+          {
+            "name": "budget_label",
+            "dataType": "string",
+            "sourceColumn": "budget_label"
+          },
+          {
+            "name": "unit",
+            "dataType": "string",
+            "sourceColumn": "unit"
+          },
+          {
+            "name": "budget_revenue",
+            "dataType": "double",
+            "sourceColumn": "budget_revenue",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "budget_operating_expenses",
+            "dataType": "double",
+            "sourceColumn": "budget_operating_expenses",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "budget_ebitda",
+            "dataType": "double",
+            "sourceColumn": "budget_ebitda",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "budget_operating_cash_flow",
+            "dataType": "double",
+            "sourceColumn": "budget_operating_cash_flow",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "assumption_notes",
+            "dataType": "string",
+            "sourceColumn": "assumption_notes"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "illustrative_budgets",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"E:\\FINANCE360\\data\\illustrative_budget.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"fiscal_year\", type text}, {\"budget_label\", type text}, {\"unit\", type text}, {\"budget_revenue\", type number}, {\"budget_operating_expenses\", type number}, {\"budget_ebitda\", type number}, {\"budget_operating_cash_flow\", type number}, {\"assumption_notes\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "scenario_assumptions",
+        "columns": [
+          {
+            "name": "scenario",
+            "dataType": "string",
+            "sourceColumn": "scenario",
+            "sortByColumn": "sort_order"
+          },
+          {
+            "name": "sort_order",
+            "dataType": "int64",
+            "sourceColumn": "sort_order",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rev_growth_pct",
+            "dataType": "double",
+            "sourceColumn": "rev_growth_pct",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "margin_delta_bps",
+            "dataType": "int64",
+            "sourceColumn": "margin_delta_bps"
+          },
+          {
+            "name": "ocf_conv_delta_pct",
+            "dataType": "double",
+            "sourceColumn": "ocf_conv_delta_pct",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "scenario_assumptions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"scenario\", \"sort_order\", \"rev_growth_pct\", \"margin_delta_bps\", \"ocf_conv_delta_pct\"}, {",
+                "        {\"Conservative\", 1, 0.02, -75, -0.05},",
+                "        {\"Base\", 2, 0.05, 0, 0.00},",
+                "        {\"Optimistic\", 3, 0.08, 60, 0.05}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"scenario\", type text}, {\"sort_order\", Int64.Type}, {\"rev_growth_pct\", type number}, {\"margin_delta_bps\", Int64.Type}, {\"ocf_conv_delta_pct\", type number}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Measures",
+        "columns": [
+          {
+            "name": "Placeholder",
+            "dataType": "int64",
+            "sourceColumn": "Placeholder",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Revenue (₹ Cr)",
+            "expression": "SUM ( financial_actuals[revenue_from_operations] )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Previous Year Revenue (₹ Cr)",
+            "expression": "VAR CurrentDate = MAX ( reporting_periods[period_end_date] )\nVAR PrevDate = CALCULATE ( MAX ( reporting_periods[period_end_date] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate ) )\nRETURN CALCULATE ( [Total Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate ) )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Revenue Growth %",
+            "expression": "VAR PrevRev = [Previous Year Revenue (₹ Cr)] RETURN DIVIDE ( [Total Revenue (₹ Cr)] - PrevRev, PrevRev )",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Total Expenses (₹ Cr)",
+            "expression": "SUM ( financial_actuals[total_expenses] )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Previous Year Expenses (₹ Cr)",
+            "expression": "VAR CurrentDate = MAX ( reporting_periods[period_end_date] )\nVAR PrevDate = CALCULATE ( MAX ( reporting_periods[period_end_date] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate ) )\nRETURN CALCULATE ( [Total Expenses (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate ) )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Expense Growth %",
+            "expression": "VAR PrevExp = [Previous Year Expenses (₹ Cr)] RETURN DIVIDE ( [Total Expenses (₹ Cr)] - PrevExp, PrevExp )",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Operating Expenses Excl D&A & Finance (₹ Cr)",
+            "expression": "SUMX ( financial_actuals, financial_actuals[total_expenses] - financial_actuals[depreciation_amortisation] - financial_actuals[finance_costs] )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Derived EBITDA (₹ Cr)",
+            "expression": "[Total Revenue (₹ Cr)] - [Operating Expenses Excl D&A & Finance (₹ Cr)]",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "EBITDA Margin %",
+            "expression": "DIVIDE ( [Derived EBITDA (₹ Cr)], [Total Revenue (₹ Cr)] )",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Net Profit / PAT (₹ Cr)",
+            "expression": "SUM ( financial_actuals[profit_after_tax] )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Net Profit Margin %",
+            "expression": "DIVIDE ( [Net Profit / PAT (₹ Cr)], [Total Revenue (₹ Cr)] )",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Operating Cash Flow (₹ Cr)",
+            "expression": "SUM ( financial_actuals[operating_cash_flow] )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Capital Expenditure (₹ Cr)",
+            "expression": "SUM ( financial_actuals[capital_expenditure] )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Free Cash Flow (₹ Cr)",
+            "expression": "[Operating Cash Flow (₹ Cr)] - [Capital Expenditure (₹ Cr)]",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "OCF to PAT Ratio",
+            "expression": "DIVIDE ( [Operating Cash Flow (₹ Cr)], [Net Profit / PAT (₹ Cr)] )",
+            "formatString": "0.00\"x\""
+          },
+          {
+            "name": "Previous Year OCF (₹ Cr)",
+            "expression": "VAR CurrentDate = MAX ( reporting_periods[period_end_date] )\nVAR PrevDate = CALCULATE ( MAX ( reporting_periods[period_end_date] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate ) )\nRETURN CALCULATE ( [Operating Cash Flow (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate ) )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "OCF Growth %",
+            "expression": "VAR PrevOCF = [Previous Year OCF (₹ Cr)] RETURN DIVIDE ( [Operating Cash Flow (₹ Cr)] - PrevOCF, PrevOCF )",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Budget Revenue (₹ Cr)",
+            "expression": "SUM ( illustrative_budgets[budget_revenue] )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Revenue Variance (₹ Cr)",
+            "expression": "[Total Revenue (₹ Cr)] - [Budget Revenue (₹ Cr)]",
+            "formatString": "+₹#,0;-₹#,0;₹0"
+          },
+          {
+            "name": "Revenue Variance %",
+            "expression": "DIVIDE ( [Revenue Variance (₹ Cr)], [Budget Revenue (₹ Cr)] )",
+            "formatString": "+0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Revenue Variance Status",
+            "expression": "IF ( ISBLANK ( [Budget Revenue (₹ Cr)] ), BLANK (), IF ( [Revenue Variance (₹ Cr)] >= 0, \"Favourable\", \"Unfavourable\" ) )"
+          },
+          {
+            "name": "Budget OpEx (₹ Cr)",
+            "expression": "SUM ( illustrative_budgets[budget_operating_expenses] )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "OpEx Variance (₹ Cr)",
+            "expression": "[Operating Expenses Excl D&A & Finance (₹ Cr)] - [Budget OpEx (₹ Cr)]",
+            "formatString": "+₹#,0;-₹#,0;₹0"
+          },
+          {
+            "name": "OpEx Variance %",
+            "expression": "DIVIDE ( [OpEx Variance (₹ Cr)], [Budget OpEx (₹ Cr)] )",
+            "formatString": "+0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "OpEx Variance Status",
+            "expression": "IF ( ISBLANK ( [Budget OpEx (₹ Cr)] ), BLANK (), IF ( [OpEx Variance (₹ Cr)] <= 0, \"Favourable\", \"Unfavourable\" ) )"
+          },
+          {
+            "name": "Budget EBITDA (₹ Cr)",
+            "expression": "SUM ( illustrative_budgets[budget_ebitda] )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "EBITDA Variance (₹ Cr)",
+            "expression": "[Derived EBITDA (₹ Cr)] - [Budget EBITDA (₹ Cr)]",
+            "formatString": "+₹#,0;-₹#,0;₹0"
+          },
+          {
+            "name": "EBITDA Variance %",
+            "expression": "DIVIDE ( [EBITDA Variance (₹ Cr)], [Budget EBITDA (₹ Cr)] )",
+            "formatString": "+0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "EBITDA Variance Status",
+            "expression": "IF ( ISBLANK ( [Budget EBITDA (₹ Cr)] ), BLANK (), IF ( [EBITDA Variance (₹ Cr)] >= 0, \"Favourable\", \"Unfavourable\" ) )"
+          },
+          {
+            "name": "Budget OCF (₹ Cr)",
+            "expression": "SUM ( illustrative_budgets[budget_operating_cash_flow] )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "OCF Variance (₹ Cr)",
+            "expression": "[Operating Cash Flow (₹ Cr)] - [Budget OCF (₹ Cr)]",
+            "formatString": "+₹#,0;-₹#,0;₹0"
+          },
+          {
+            "name": "OCF Variance %",
+            "expression": "DIVIDE ( [OCF Variance (₹ Cr)], [Budget OCF (₹ Cr)] )",
+            "formatString": "+0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "OCF Variance Status",
+            "expression": "IF ( ISBLANK ( [Budget OCF (₹ Cr)] ), BLANK (), IF ( [OCF Variance (₹ Cr)] >= 0, \"Favourable\", \"Unfavourable\" ) )"
+          },
+          {
+            "name": "Current Assets (₹ Cr)",
+            "expression": "SUM ( financial_actuals[current_assets] )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Current Liabilities (₹ Cr)",
+            "expression": "SUM ( financial_actuals[current_liabilities] )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Working Capital (₹ Cr)",
+            "expression": "[Current Assets (₹ Cr)] - [Current Liabilities (₹ Cr)]",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Current Ratio",
+            "expression": "DIVIDE ( [Current Assets (₹ Cr)], [Current Liabilities (₹ Cr)] )",
+            "formatString": "0.00\"x\""
+          },
+          {
+            "name": "Quick Ratio",
+            "expression": "DIVIDE ( [Current Assets (₹ Cr)] - SUM ( financial_actuals[inventories] ), [Current Liabilities (₹ Cr)] )",
+            "formatString": "0.00\"x\""
+          },
+          {
+            "name": "COGS (₹ Cr)",
+            "expression": "SUMX ( financial_actuals, financial_actuals[cost_of_materials_consumed] + financial_actuals[purchases_of_stock_in_trade] + financial_actuals[changes_in_inventories] )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Average Inventories (₹ Cr)",
+            "expression": "VAR CurrentDate = MAX ( reporting_periods[period_end_date] )\nVAR PrevDate = CALCULATE ( MAX ( reporting_periods[period_end_date] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate ) )\nVAR OpenInv = CALCULATE ( SUM ( financial_actuals[inventories] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate ) )\nVAR CloseInv = SUM ( financial_actuals[inventories] )\nRETURN IF ( ISBLANK ( OpenInv ), BLANK (), ( OpenInv + CloseInv ) / 2 )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Inventory Days (DIO)",
+            "expression": "DIVIDE ( [Average Inventories (₹ Cr)], [COGS (₹ Cr)] ) * 365",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Average Receivables (₹ Cr)",
+            "expression": "VAR CurrentDate = MAX ( reporting_periods[period_end_date] )\nVAR PrevDate = CALCULATE ( MAX ( reporting_periods[period_end_date] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate ) )\nVAR OpenRec = CALCULATE ( SUM ( financial_actuals[trade_receivables] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate ) )\nVAR CloseRec = SUM ( financial_actuals[trade_receivables] )\nRETURN IF ( ISBLANK ( OpenRec ), BLANK (), ( OpenRec + CloseRec ) / 2 )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Receivable Days (DSO)",
+            "expression": "DIVIDE ( [Average Receivables (₹ Cr)], [Total Revenue (₹ Cr)] ) * 365",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Average Payables (₹ Cr)",
+            "expression": "VAR CurrentDate = MAX ( reporting_periods[period_end_date] )\nVAR PrevDate = CALCULATE ( MAX ( reporting_periods[period_end_date] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] < CurrentDate ) )\nVAR OpenPay = CALCULATE ( SUM ( financial_actuals[trade_payables] ), FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = PrevDate ) )\nVAR ClosePay = SUM ( financial_actuals[trade_payables] )\nRETURN IF ( ISBLANK ( OpenPay ), BLANK (), ( OpenPay + ClosePay ) / 2 )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Payable Days (DPO)",
+            "expression": "DIVIDE ( [Average Payables (₹ Cr)], [COGS (₹ Cr)] ) * 365",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Cash Conversion Cycle (Days)",
+            "expression": "IF ( ISBLANK ( [Inventory Days (DIO)] ) || ISBLANK ( [Receivable Days (DSO)] ) || ISBLANK ( [Payable Days (DPO)] ), BLANK (), [Inventory Days (DIO)] + [Receivable Days (DSO)] - [Payable Days (DPO)] )",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Cash Flow Divergence Flag",
+            "expression": "IF ( ISBLANK ( [Revenue Growth %] ) || ISBLANK ( [OCF Growth %] ), \"Base Year\", IF ( [Revenue Growth %] > 0 && [OCF Growth %] < 0, \"HIGH ALERT: Rev Up, OCF Down\", \"Aligned\" ) )"
+          },
+          {
+            "name": "Cost Leverage Signal",
+            "expression": "IF ( ISBLANK ( [Revenue Growth %] ) || ISBLANK ( [Expense Growth %] ), \"Base Year\", IF ( [Expense Growth %] > [Revenue Growth %], \"Expenses Outpaced Revenue\", \"Positive Leverage\" ) )"
+          },
+          {
+            "name": "Latest FY25 Revenue (₹ Cr)",
+            "expression": "CALCULATE ( [Total Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[fiscal_year] = \"FY25\" ) )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Latest FY25 EBITDA Margin %",
+            "expression": "CALCULATE ( [EBITDA Margin %], FILTER ( ALL ( reporting_periods ), reporting_periods[fiscal_year] = \"FY25\" ) )",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Latest FY25 OCF to EBITDA",
+            "expression": "DIVIDE ( CALCULATE ( [Operating Cash Flow (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[fiscal_year] = \"FY25\" ) ), CALCULATE ( [Derived EBITDA (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[fiscal_year] = \"FY25\" ) ) )",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Latest FY25 CapEx Ratio",
+            "expression": "DIVIDE ( CALCULATE ( [Capital Expenditure (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[fiscal_year] = \"FY25\" ) ), [Latest FY25 Revenue (₹ Cr)] )",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Scenario Projected Revenue (₹ Cr)",
+            "expression": "[Latest FY25 Revenue (₹ Cr)] * ( 1 + SELECTEDVALUE ( scenario_assumptions[rev_growth_pct], 0 ) )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Scenario Projected EBITDA (₹ Cr)",
+            "expression": "[Scenario Projected Revenue (₹ Cr)] * ( [Latest FY25 EBITDA Margin %] + SELECTEDVALUE ( scenario_assumptions[margin_delta_bps], 0 ) / 10000 )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Scenario Projected OCF (₹ Cr)",
+            "expression": "[Scenario Projected EBITDA (₹ Cr)] * [Latest FY25 OCF to EBITDA] * ( 1 + SELECTEDVALUE ( scenario_assumptions[ocf_conv_delta_pct], 0 ) )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Scenario Projected FCF (₹ Cr)",
+            "expression": "[Scenario Projected OCF (₹ Cr)] - ( [Scenario Projected Revenue (₹ Cr)] * [Latest FY25 CapEx Ratio] )",
+            "formatString": "₹#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [Placeholder = Int64.Type], {{1}})",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "rel_actuals_periods",
+        "fromTable": "financial_actuals",
+        "fromColumn": "fiscal_year",
+        "toTable": "reporting_periods",
+        "toColumn": "fiscal_year",
+        "fromCardinality": "one",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "bothDirections"
+      },
+      {
+        "name": "rel_budget_periods",
+        "fromTable": "illustrative_budgets",
+        "fromColumn": "fiscal_year",
+        "toTable": "reporting_periods",
+        "toColumn": "fiscal_year",
+        "fromCardinality": "one",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "bothDirections"
+      }
+    ]
+  }
+}

@@ -5,9 +5,9 @@
 
 ---
 
-## 1. Business Problem
+## 1. Business Problem & Project Objectives
 
-Profitability metrics alone can mask cash-flow and working-capital stress. **Finance360** is an end-to-end financial decision-support system built on **Hindustan Unilever Limited (HUL)** audited consolidated financials (**FY21–FY25**, in ₹ crore) to answer five core management questions by connecting the **Income Statement, Balance Sheet, and Cash Flow Statement**:
+Profitability metrics alone can mask cash-flow and working-capital stress. **Finance360** is an end-to-end financial analytics portfolio project built on **Hindustan Unilever Limited (HUL)** audited consolidated financial statements (**FY21–FY25**, ₹ crore) to connect the **Income Statement, Balance Sheet, and Cash Flow Statement** and answer five management questions:
 
 1. **Is the company's financial performance improving?**
 2. **Where are expenses growing faster than revenue?**
@@ -15,33 +15,21 @@ Profitability metrics alone can mask cash-flow and working-capital stress. **Fin
 4. **Is working capital becoming less efficient?**
 5. **Which financial indicators deserve management attention?**
 
-## 2. Tech Stack
+**Objectives:** Deliver a reproducible, interview-explainable workflow spanning verified raw filings → Python validation & PostgreSQL → dual SQL/Python KPI reconciliation → interactive Jupyter Notebook & Excel analysis → 5-page Power BI report & early-warning signals.
 
-- **Database & SQL:** PostgreSQL (`sql/schema.sql`, `sql/analysis.sql` — CTEs, `LAG` window functions, `JOIN`, `CASE WHEN`, `GROUP BY`, `NULLIF`)
-- **Analytics & Validation:** Python 3, Pandas, NumPy, `pytest` (`src/pipeline.py`, `src/metrics.py`, `src/alerts.py`, `tests/test_metrics.py`)
-- **BI & Reporting:** Power BI 5-page data model & DAX measures (`powerbi/dax_measures.dax`, `powerbi/dashboard.png`)
-
-## 3. Executive Dashboard Preview
+## 2. Executive Dashboard Preview
 
 ![Finance360 Executive Dashboard](powerbi/dashboard.png)
 
-*(Rendered directly from verified FY21–FY25 HUL consolidated outputs. See [Power BI 5-Page Manual Setup](#power-bi-5-page-setup--dax-guide) below for exact Power BI Desktop build steps; no fake `.pbix` file is included.)*
+*(Executive summary visual rendered directly from verified FY21–FY25 HUL consolidated outputs. The complete 5-page interactive Power BI Project is in [`powerbi/pbip/Finance360.pbip`](powerbi/pbip/Finance360.pbip); see [Power BI Access & Setup](#10-power-bi-report-access--setup) below to save `Finance360.pbix` and export all 5 page screenshots into `powerbi/screenshots/`.)*
 
-## 4. Three Verified Financial Findings (FY21–FY25 Consolidated Actuals)
+## 3. Technology Stack
 
-1. **FY25 Profit-to-Cash Divergence:** While FY25 Revenue grew **+1.98%** (₹61,896 Cr → ₹63,121 Cr) and Net Profit (PAT) grew **+3.78%** (₹10,282 Cr → ₹10,671 Cr), **Operating Cash Flow dropped -23.16%** (₹15,469 Cr → ₹11,886 Cr), pulling OCF/PAT conversion down from **1.50x** (FY24) to **1.11x** (FY25).
-2. **Working Capital & Liquidity Tightening Behind the Headline CCC:** Although HUL retains a structurally negative Cash Conversion Cycle (**-60.0 days** in FY25, supported by 130.1 Payable Days), **Receivable Days (DSO) lengthened every consecutive year** from **13.9 days (FY22) → 19.7 days (FY25)** (+5.8 days; closing trade receivables +27.4% YoY in FY25), closing inventories rose **+9.8% YoY**, and **Current Ratio compressed from 1.66x (FY24) to 1.33x (FY25)**.
-3. **Expense Growth Outpacing Revenue:** Total Expenses grew **+2.54%** in FY25 vs. Revenue growth of **+1.98%**, moderating derived EBITDA Margin by **16 bps** (23.69% → 23.53%) and **-119 bps** over the 5-year window (24.72% in FY21 → 23.53% in FY25).
+- **Database & SQL:** PostgreSQL (`sql/schema.sql`, `sql/analysis.sql` — CTEs, `LAG`, `JOIN`, `CASE WHEN`, `GROUP BY`, `NULLIF`)
+- **Python & Notebooks:** Python 3, Pandas, NumPy, Matplotlib, Jupyter (`notebooks/Finance360_Analysis.ipynb`), `pytest`
+- **Excel & BI:** OpenPyXL live-formula workbook (`reports/Finance360_Financial_Analysis.xlsx`), Power BI Desktop PBIP + DAX (`powerbi/pbip/Finance360.pbip`, `powerbi/dax_measures.dax`)
 
-## 5. Key Management Insights & Suggested Investigations
-
-- **Reconcile FY25 OCF Drop:** Investigate indirect cash-flow working-capital absorption (₹822 Cr increase in closing trade receivables and ₹393 Cr increase in closing inventories) alongside direct tax payment timing.
-- **Monitor Channel Credit Mix:** Four consecutive years of rising DSO warrant reviewing modern-trade and quick-commerce credit terms vs. traditional general trade.
-- **Review Current Liability Composition:** Current liabilities rose +28.4% YoY in FY25 (₹12,879 Cr → ₹16,537 Cr); verify the split between trade payables, dividends, lease liabilities, and short-term provisions to confirm liquidity comfort.
-
----
-
-## Architecture
+## 4. Architecture
 
 ```mermaid
 flowchart LR
@@ -50,62 +38,48 @@ flowchart LR
     C --> D["PostgreSQL Schema<br/>sql/schema.sql<br/>(3 Core Tables)"]
     D --> E["Analytical SQL<br/>sql/analysis.sql<br/>(5 KPI Queries)"]
     C --> F["Python Metrics & Alerts<br/>src/metrics.py<br/>src/alerts.py"]
-    E <-->|"Validated by pytest"| F
-    D --> G["Power BI 5-Page Model<br/>powerbi/dax_measures.dax"]
+    E <-->|"Verified by pytest (8/8)"| F
+    F --> G["Jupyter Notebook & Excel<br/>notebooks/ & reports/"]
+    D --> H["Power BI 5-Page Report<br/>powerbi/pbip/Finance360.pbip"]
 ```
 
----
+## 5. Five-Year HUL Data Coverage & Audit Trail
 
-## Data Period, Source Attribution & Methodology
+- **Company & Basis:** Hindustan Unilever Limited (`NSE: HINDUNILVR` | `BSE: 500696`), **Consolidated Ind AS** financial statements, unit **₹ crore**.
+- **Historical Period:** **FY21 (2020–21)** through **FY25 (2024–25)** — five complete audited financial years (historical comparison, not econometric forecasting).
+- **FY26 Comparability Boundary:** In FY26, HUL demerged its Ice Cream business into Kwality Wall's (India) Limited (Ind AS 105 Discontinued Operations). Standardizing on **FY21–FY25** preserves a strictly comparable pre-demerger Consolidated perimeter.
+- **Full Audit Trail:** Official HUL Investor Relations URLs, line-item mappings, and accounting treatments are documented in [SOURCES.md](SOURCES.md).
 
-- **Company & Basis:** Hindustan Unilever Limited (HUL), **Consolidated Ind AS** financial statements, unit **₹ crore**.
-- **Period:** **FY21 (2020–21) to FY25 (2024–25)** — five complete audited financial years (historical comparison, not forecasting).
-- **FY26 Comparability Note:** In FY26, HUL demerged its Ice Cream business into Kwality Wall's (India) Limited (Ind AS 105 Discontinued Operations). To avoid mixing Continuing-only and pre-demerger Consolidated perimeters, this repository standardizes on the 5-year pre-demerger comparable series (FY21–FY25). Full URLs, statement mappings, and limitations are documented in [SOURCES.md](SOURCES.md).
-- **Illustrative Budget Disclaimer:** `data/illustrative_budget.csv` contains **illustrative budget assumptions — not actual HUL internal budgets**, created strictly to demonstrate FP&A budget-vs-actual variance and Base / Optimistic / Conservative scenario analysis.
+## 6. Verified Financial Findings (FY21–FY25 Consolidated Actuals)
 
----
+1. **FY25 Profit-to-Cash Divergence:** Consolidated Revenue grew **+1.98%** (₹61,896 Cr → ₹63,121 Cr) and Net Profit (PAT) grew **+3.78%** (₹10,282 Cr → ₹10,671 Cr), yet **Operating Cash Flow dropped -23.16%** (₹15,469 Cr → ₹11,886 Cr) and Free Cash Flow fell **-24.06%** (₹14,001 Cr → ₹10,632 Cr), reducing **OCF/PAT conversion from 1.50x to 1.11x**.
+2. **Working Capital & Liquidity Stretch Behind a Negative CCC:** While HUL maintains a structurally negative Cash Conversion Cycle (**-60.0 days** in FY25, supported by 130.1 Payable Days), **Receivable Days (DSO) lengthened every consecutive year** from **13.9 days (FY22) → 19.7 days (FY25)** (+5.8 days; closing trade receivables +27.4% YoY in FY25), closing inventories grew **+9.8% YoY**, and **Current Ratio compressed from 1.66x (FY24) to 1.33x (FY25)**.
+3. **Expense Growth Outpacing Revenue:** Total Expenses grew **+2.54%** in FY25 vs. Revenue growth of **+1.98%**, moderating **Derived EBITDA Margin** by **16 bps** (23.69% → 23.53%) and **-119 bps** across the 5-year window (24.72% in FY21 → 23.53% in FY25).
 
-## Core Financial Formulas & Documented Approximations
+## 7. Key Financial KPIs & SQL/Python Methodology
+
+All KPIs are computed independently in [`sql/analysis.sql`](sql/analysis.sql) and [`src/metrics.py`](src/metrics.py) and cross-verified automatically by `tests/test_metrics.py`:
 
 | Metric | Formula | Notes / Accounting Treatment |
 | :--- | :--- | :--- |
-| **Revenue Growth %** | `(Current Rev − Previous Rev) / Previous Rev × 100` | `NULL` / `NaN` for FY21 (base year) |
-| **Derived EBITDA** | `Revenue − (Total Expenses − D&A − Finance Costs)` | Consistently excludes Other Income & Exceptional Items |
-| **EBITDA Margin %** | `Derived EBITDA / Revenue × 100` | Core operating profitability |
-| **Net Profit Margin %** | `Profit After Tax / Revenue × 100` | Bottom-line conversion |
+| **Revenue Growth %** | `(Current Rev − Previous Rev) / Previous Rev × 100` | `NULL` / `NaN` in FY21 (base year) |
+| **Derived EBITDA** | `Revenue − (Total Expenses − D&A − Finance Costs)` | Derived consistently (excludes Other Income & Exceptional Items) |
+| **EBITDA / PAT Margin %** | `Derived EBITDA / Revenue × 100` and `PAT / Revenue × 100` | Reported vs. derived clearly distinguished |
 | **Free Cash Flow (FCF)** | `Operating Cash Flow − Capital Expenditure` | CapEx = Purchase of PPE (positive outflow magnitude) |
-| **Working Capital** | `Current Assets − Current Liabilities` | Measured at 31st March closing balance |
-| **Current / Quick Ratio** | `CA / CL` and `(CA − Inventories) / CL` | Zero-denominator protected (`NULLIF` / `safe_divide`) |
-| **Inventory Days (DIO)** | `Average Inventory / COGS × 365` | 2-point average balance `(Open + Close) / 2`; `NaN` in FY21 |
-| **Receivable Days (DSO)** | `Average Trade Receivables / Revenue × 365` | 2-point average balance; `NaN` in FY21 |
-| **Payable Days (DPO)** | `Average Trade Payables / COGS × 365` | **Limitation:** COGS proxies Credit Purchases (not separately disclosed) |
-| **Cash Conversion Cycle** | `Inventory Days + Receivable Days − Payable Days` | Negative CCC reflects supplier-financed FMCG model |
-| **Budget Variance** | `Actual − Budget` and `(Actual − Budget) / Budget × 100` | Revenue/EBITDA/OCF: `≥ 0` Favourable; OpEx: `≤ 0` Favourable |
+| **Current / Quick Ratio** | `CA / CL` and `(CA − Inventories) / CL` | Protected against zero denominators (`NULLIF` / `safe_divide`) |
+| **Inventory Days (DIO)** | `Average Inventories / COGS × 365` | 2-point average `(Open + Close) / 2`; `NaN` in FY21 |
+| **Receivable Days (DSO)** | `Average Trade Receivables / Revenue × 365` | 2-point average; `NaN` in FY21 |
+| **Payable Days (DPO)** | `Average Trade Payables / COGS × 365` | **Proxy:** COGS proxies Credit Purchases (not separately disclosed) |
+| **Cash Conversion Cycle** | `DIO + DSO − DPO` | Negative CCC reflects supplier-financed FMCG structure |
+| **Budget Variance** | `Actual − Budget` and `(Actual − Budget) / Budget × 100` | Revenue/EBITDA/OCF `≥ 0` Favourable; OpEx `≤ 0` Favourable |
 
----
+## 8. Illustrative Budget, Scenario Sensitivity & Early Warning System
 
-## Power BI 5-Page Setup & DAX Guide
+- **Illustrative Budget (`data/illustrative_budget.csv`):** Explicitly labelled *"Illustrative budget assumptions — not actual HUL internal budgets."* Never mixed with actual HUL filings.
+- **3-Scenario Sensitivity (`src/metrics.py`):** Conservative (+2% rev, -75 bps margin), Base (+5% rev, flat margin), and Optimistic (+8% rev, +60 bps margin) anchored on FY25 actuals — strictly hypothetical FP&A sensitivity models, not HUL management forecasts.
+- **5-Indicator Early Warning Engine (`src/alerts.py`):** Monitors (1) Revenue up / OCF down divergence, (2) Receivable days deterioration, (3) Inventory days / closing build-up, (4) Operating expenses vs. illustrative budget, and (5) Current ratio / CCC deterioration. Alerts are **monitoring signals for management investigation**, never predictions of insolvency or proof of fraud.
 
-Because Power BI Desktop is not installed in the build environment, a genuine `.pbix` binary is intentionally omitted (never fabricated). All DAX measures are ready in [`powerbi/dax_measures.dax`](powerbi/dax_measures.dax).
-
-### Data Model (3 Tables)
-1. Connect Power BI Desktop to PostgreSQL (`reporting_periods`, `financial_actuals`, `illustrative_budgets`) or import `data/hul_financials.csv` and `data/illustrative_budget.csv`.
-2. Create relationships on `fiscal_year`:
-   - `reporting_periods[fiscal_year]` (1) → `financial_actuals[fiscal_year]` (1)
-   - `reporting_periods[fiscal_year]` (1) → `illustrative_budgets[fiscal_year]` (0..1)
-3. Sort `reporting_periods[fiscal_year]` by `reporting_periods[period_end_date]`.
-4. Paste the measures from [`powerbi/dax_measures.dax`](powerbi/dax_measures.dax) into a dedicated `_Measures` table.
-
-### 5 Focused Report Pages
-- **Page 1 — Executive Overview:** KPI cards (`Total Revenue`, `Revenue Growth %`, `Net Profit Margin %`, `Operating Cash Flow`, `Free Cash Flow`) + Clustered Column/Line trend (`FY21–FY25`).
-- **Page 2 — Profitability:** Revenue vs. Total Expenses trend, Derived EBITDA bar chart, EBITDA Margin % vs. Net Profit Margin % line comparison, and `Cost Leverage Signal` table.
-- **Page 3 — Budget vs. Actual:** Clearly titled *"Illustrative Budget Assumptions — Not Actual HUL Internal Budgets"*; clustered Actual vs. Budget bars for Revenue, OpEx, EBITDA, and OCF + conditional-formatted `Favourable`/`Unfavourable` variance table.
-- **Page 4 — Working Capital & Cash Flow:** Multi-year `DIO`, `DSO`, `DPO`, and `Cash Conversion Cycle` trend, `Current Ratio` vs. `Quick Ratio` line chart, and `OCF to PAT Ratio` visual.
-- **Page 5 — Management Intelligence:** Alert summary table (`Cash Flow Divergence Flag`, `Cost Leverage Signal`, largest unfavourable variances, and recommended management investigations).
-
----
-
-## How to Run Locally
+## 9. Installation & Execution Instructions
 
 ```powershell
 # 1. Install dependencies
@@ -118,39 +92,65 @@ python src/pipeline.py
 $env:DATABASE_URL = "postgresql://postgres:<password>@localhost:5432/finance360"
 python src/pipeline.py --load-db
 
-# 4. Run financial analysis, budget variance & hypothetical scenario models
+# 4. Run financial analysis, budget variance & 3-scenario sensitivity
 python -m src.metrics
 
 # 5. Run the 5-indicator rule-based Early Warning System
 python -m src.alerts
 
-# 6. Run automated unit & SQL-vs-Python consistency tests
+# 6. Execute automated unit & SQL-vs-Python consistency tests (8/8)
 pytest -v
+
+# 7. Open the executed Jupyter Notebook or Excel workbook
+#    notebooks/Finance360_Analysis.ipynb
+#    reports/Finance360_Financial_Analysis.xlsx
 ```
 
----
+## 10. Power BI Report Access & Setup
 
-## Repository Structure
+The complete 5-page Power BI report (data model, 56 DAX measures, Navy/Blue/Teal corporate theme, year slicer, and all 5 pages) is provided as an official **Power BI Project (PBIP)** at [`powerbi/pbip/Finance360.pbip`](powerbi/pbip/Finance360.pbip), with standalone DAX definitions in [`powerbi/dax_measures.dax`](powerbi/dax_measures.dax).
+
+**To save as a binary `.pbix` in Power BI Desktop:**
+1. Open `powerbi/pbip/Finance360.pbip` in **Power BI Desktop**.
+2. Click **Refresh** to load `data/hul_financials.csv` and `data/illustrative_budget.csv`.
+3. Press **Ctrl + Shift + S** (File → Save As) → save as `powerbi/Finance360.pbix`.
+4. Navigate through all 5 pages (`1. Executive Overview`, `2. Profitability`, `3. Budget vs Actual`, `4. Working Capital & CF`, `5. Management Intelligence`) and export page screenshots to `powerbi/screenshots/`.
+
+## 11. Analytical Limitations
+
+- **Historical Comparison Only:** Five annual observations support historical trend analysis and sensitivity modelling, not statistical forecasting.
+- **FY26 Perimeter Exclusion:** Excludes FY26 to avoid mixing post-demerger Continuing Operations with pre-demerger Consolidated statements.
+- **Payable Days Proxy:** Uses COGS as a documented proxy for Credit Purchases.
+- **FY21 Average-Balance Working Capital Days:** Left `NULL` / `NaN` because FY20 opening balances are outside the 5-year window.
+- **Hypothetical Budgets & Scenarios:** Clearly separated from verified HUL actuals.
+
+## 12. Repository Structure
 
 ```text
-finance360/
-├── README.md                  # Recruiter overview, formulas, architecture & Power BI guide
-├── SOURCES.md                 # Official HUL URLs, source-to-metric mapping & limitations
-├── requirements.txt           # Minimal Python dependencies
-├── .gitignore                 # Excludes cache, credentials, PDFs, dumps & venvs
+FINANCE360/
+├── README.md                                  # Recruiter overview, findings, formulas & setup
+├── SOURCES.md                                 # Official HUL URLs, line-item mapping & audit trail
+├── requirements.txt                           # Python dependencies
+├── .gitignore                                 # Excludes cache, credentials, PDFs, dumps & venvs
 ├── data/
-│   ├── hul_financials.csv     # Verified HUL Consolidated Actuals (FY21–FY25, ₹ Cr)
-│   └── illustrative_budget.csv# Hypothetical FP&A budget (clearly labelled)
+│   ├── hul_financials.csv                     # Verified HUL Consolidated Actuals (FY21–FY25, ₹ Cr)
+│   └── illustrative_budget.csv                # Hypothetical FP&A budget (clearly labelled)
+├── notebooks/
+│   └── Finance360_Analysis.ipynb              # Executed 17-section financial analysis notebook
+├── reports/
+│   └── Finance360_Financial_Analysis.xlsx     # 5-sheet live-formula Excel analysis workbook
 ├── sql/
-│   ├── schema.sql             # 3-table PostgreSQL schema with integrity constraints
-│   └── analysis.sql           # 5 commented analytical queries (CTEs, LAG, JOIN, CASE)
+│   ├── schema.sql                             # 3-table PostgreSQL schema with CHECK constraints
+│   └── analysis.sql                           # 5 analytical SQL queries (CTEs, LAG, JOIN, CASE)
 ├── src/
-│   ├── pipeline.py            # Cleaning, validation, reconciliation & PostgreSQL loader
-│   ├── metrics.py             # Independent KPI, variance & 3-scenario sensitivity engine
-│   └── alerts.py              # 5-indicator rule-based Financial Early Warning System
+│   ├── pipeline.py                            # Data cleaning, DQ checks & PostgreSQL loader
+│   ├── metrics.py                             # Independent KPI, variance & scenario engine
+│   └── alerts.py                              # 5-indicator rule-based Early Warning System
 ├── powerbi/
-│   ├── dax_measures.dax       # Complete DAX measure definitions for all 5 pages
-│   └── dashboard.png          # Executive dashboard visual generated from verified outputs
+│   ├── pbip/Finance360.pbip                   # Complete 5-page Power BI Project (model + report)
+│   ├── dax_measures.dax                       # Standalone DAX measures for all 5 pages
+│   ├── dashboard.png                          # Executive dashboard preview
+│   └── screenshots/                           # Directory for Power BI Desktop page captures
 └── tests/
-    └── test_metrics.py        # 8 unit & SQL-vs-Python consistency tests
+    └── test_metrics.py                        # 8 unit & SQL-vs-Python consistency tests
 ```

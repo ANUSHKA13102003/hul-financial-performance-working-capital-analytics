@@ -1,0 +1,30 @@
+{
+  "name": "Finance360Corporate",
+  "dataColors": [
+    "#0F2942",
+    "#1F6FEB",
+    "#0E9F6E",
+    "#D97706",
+    "#DC2626",
+    "#475569",
+    "#0EA5E9",
+    "#64748B"
+  ],
+  "background": "#F4F6F9",
+  "foreground": "#0F2942",
+  "tableAccent": "#1F6FEB",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI",
+      "color": "#0F2942"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "color": "#0F2942"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#475569"
+    }
+  }
+}

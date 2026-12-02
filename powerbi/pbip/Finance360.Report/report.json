@@ -1,0 +1,509 @@
+{
+  "config": "{\"version\": \"5.55\", \"themeCollection\": {\"baseTheme\": {\"name\": \"CY24SU06\", \"version\": \"5.55\", \"type\": 2}, \"customTheme\": {\"name\": \"Finance360Corporate.json\", \"version\": \"5.55\", \"type\": 1}}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"settings\": {\"useNewFilterPaneExperience\": true}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "Finance360Corporate.json",
+            "path": "Finance360Corporate.json",
+            "type": 201
+          }
+        ],
+        "name": "RegisteredResources",
+        "type": 1
+      }
+    }
+  ],
+  "sections": [
+    {
+      "name": "ReportSection1",
+      "displayName": "1. Executive Overview",
+      "ordinal": 0,
+      "width": 1280,
+      "height": 720,
+      "displayOption": 1,
+      "visualContainers": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "width": 960,
+          "height": 68,
+          "config": "{\"name\": \"5b95832491e0459ba195\", \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"FINANCE360  |  Executive Overview\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontFamily\": \"Segoe UI\", \"fontSize\": \"18pt\", \"color\": \"#FFFFFF\"}}]}, {\"textRuns\": [{\"value\": \"Hindustan Unilever Limited (Consolidated Ind AS, FY21\\u2013FY25, \\u20b9 Crore) \\u2022 From reported financials to actionable business intelligence\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"10pt\", \"color\": \"#CBD5E1\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 972,
+          "y": 10,
+          "z": 2,
+          "width": 294,
+          "height": 48,
+          "config": "{\"name\": \"00e97ad49a8846c98a49\", \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"reporting_periods.fiscal_year\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"r\", \"Entity\": \"reporting_periods\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"fiscal_year\"}, \"Name\": \"reporting_periods.fiscal_year\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Basic'\"}}}}}], \"general\": [{\"properties\": {\"orientation\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 80,
+          "z": 3,
+          "width": 148,
+          "height": 86,
+          "config": "{\"name\": \"2a4d95f4845241cbbcb8\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Total Revenue (\\u20b9 Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Revenue (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Total Revenue (\\u20b9 Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Revenue'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 172,
+          "y": 80,
+          "z": 4,
+          "width": 148,
+          "height": 86,
+          "config": "{\"name\": \"b0952d4def5045b1ad17\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Revenue Growth %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Revenue Growth %\"}, \"Name\": \"_Measures.Revenue Growth %\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Rev Growth %'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 328,
+          "y": 80,
+          "z": 5,
+          "width": 148,
+          "height": 86,
+          "config": "{\"name\": \"4c741ae735dc4221b85b\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Derived EBITDA (\\u20b9 Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Derived EBITDA (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Derived EBITDA (\\u20b9 Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Derived EBITDA'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 484,
+          "y": 80,
+          "z": 6,
+          "width": 148,
+          "height": 86,
+          "config": "{\"name\": \"0cc51f6011064e72892c\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Net Profit / PAT (\\u20b9 Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Net Profit / PAT (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Net Profit / PAT (\\u20b9 Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Net Profit (PAT)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 80,
+          "z": 7,
+          "width": 148,
+          "height": 86,
+          "config": "{\"name\": \"195407e600e640348e93\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Operating Cash Flow (\\u20b9 Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Operating Cash Flow (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Operating Cash Flow (\\u20b9 Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Operating CF'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 796,
+          "y": 80,
+          "z": 8,
+          "width": 148,
+          "height": 86,
+          "config": "{\"name\": \"f3912ae720f742f99625\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Free Cash Flow (\\u20b9 Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Free Cash Flow (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Free Cash Flow (\\u20b9 Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Free Cash Flow'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 952,
+          "y": 80,
+          "z": 9,
+          "width": 148,
+          "height": 86,
+          "config": "{\"name\": \"f8019e756baa460c9bb6\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Current Ratio\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Current Ratio\"}, \"Name\": \"_Measures.Current Ratio\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Current Ratio'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1108,
+          "y": 80,
+          "z": 10,
+          "width": 156,
+          "height": 86,
+          "config": "{\"name\": \"cc4533292587435081ee\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Cash Conversion Cycle (Days)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Cash Conversion Cycle (Days)\"}, \"Name\": \"_Measures.Cash Conversion Cycle (Days)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'CCC (Days)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 178,
+          "z": 11,
+          "width": 620,
+          "height": 320,
+          "config": "{\"name\": \"45c12e563a554e29bd56\", \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"reporting_periods.fiscal_year\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Total Revenue (\\u20b9 Cr)\"}, {\"queryRef\": \"_Measures.Derived EBITDA (\\u20b9 Cr)\"}, {\"queryRef\": \"_Measures.Operating Cash Flow (\\u20b9 Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"reporting_periods\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"fiscal_year\"}, \"Name\": \"reporting_periods.fiscal_year\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Revenue (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Total Revenue (\\u20b9 Cr)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Derived EBITDA (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Derived EBITDA (\\u20b9 Cr)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Operating Cash Flow (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Operating Cash Flow (\\u20b9 Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Top'\"}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'5-Year Revenue, Derived EBITDA & Operating Cash Flow (\\u20b9 Cr)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 178,
+          "z": 12,
+          "width": 616,
+          "height": 320,
+          "config": "{\"name\": \"e66d977d3d6c4fd9b792\", \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"reporting_periods.fiscal_year\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.EBITDA Margin %\"}, {\"queryRef\": \"_Measures.Net Profit Margin %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"reporting_periods\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"fiscal_year\"}, \"Name\": \"reporting_periods.fiscal_year\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"EBITDA Margin %\"}, \"Name\": \"_Measures.EBITDA Margin %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Net Profit Margin %\"}, \"Name\": \"_Measures.Net Profit Margin %\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Top'\"}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Profitability Margin Trend: Derived EBITDA % vs. PAT Margin %'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 510,
+          "z": 13,
+          "width": 1248,
+          "height": 194,
+          "config": "{\"name\": \"815a15fc193d4d228fc5\", \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Key Verified Executive Findings (FY21\\u2013FY25 Consolidated Actuals \\u2014 Select a Year Above to Filter)\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontFamily\": \"Segoe UI\", \"fontSize\": \"11pt\", \"color\": \"#0F2942\"}}]}, {\"textRuns\": [{\"value\": \"1) FY25 Profit-to-Cash Divergence: Consolidated Revenue rose +1.98% (\\u20b963,121 Cr) and PAT rose +3.78% (\\u20b910,671 Cr), yet Operating Cash Flow declined -23.16% (\\u20b915,469 Cr \\u2192 \\u20b911,886 Cr), reducing OCF/PAT conversion from 1.50x to 1.11x.\\n2) Working Capital & Liquidity Stretch: While CCC stays negative (-60.0d), Receivable Days lengthened every consecutive year from 13.9d (FY22) to 19.7d (FY25), closing inventories rose +9.8%, and Current Ratio compressed from 1.66x to 1.33x.\\n3) Cost Leverage Pressure: Total expenses (+2.54%) outpaced revenue (+1.98%) in FY25, moderating Derived EBITDA Margin (Revenue \\u2212 OpEx excl. D&A & Finance) to 23.53% (-119 bps vs. FY21).\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9.5pt\", \"color\": \"#475569\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}"
+    },
+    {
+      "name": "ReportSection2",
+      "displayName": "2. Profitability",
+      "ordinal": 1,
+      "width": 1280,
+      "height": 720,
+      "displayOption": 1,
+      "visualContainers": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "width": 960,
+          "height": 68,
+          "config": "{\"name\": \"80b439cebcde427eb38d\", \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"FINANCE360  |  Profitability & Financial Performance\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontFamily\": \"Segoe UI\", \"fontSize\": \"18pt\", \"color\": \"#FFFFFF\"}}]}, {\"textRuns\": [{\"value\": \"Revenue vs. Expense Growth, Derived EBITDA Margin & Net Profit Margin (FY21\\u2013FY25, \\u20b9 Crore)\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"10pt\", \"color\": \"#CBD5E1\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 972,
+          "y": 10,
+          "z": 2,
+          "width": 294,
+          "height": 48,
+          "config": "{\"name\": \"4ac322046d224e42ac69\", \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"reporting_periods.fiscal_year\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"r\", \"Entity\": \"reporting_periods\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"fiscal_year\"}, \"Name\": \"reporting_periods.fiscal_year\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Basic'\"}}}}}], \"general\": [{\"properties\": {\"orientation\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 80,
+          "z": 3,
+          "width": 300,
+          "height": 86,
+          "config": "{\"name\": \"c4b75fe4bcf64fd9ac84\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Revenue Growth %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Revenue Growth %\"}, \"Name\": \"_Measures.Revenue Growth %\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Revenue Growth %'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 332,
+          "y": 80,
+          "z": 4,
+          "width": 300,
+          "height": 86,
+          "config": "{\"name\": \"fc0c6664528648b7a4c6\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Expense Growth %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Expense Growth %\"}, \"Name\": \"_Measures.Expense Growth %\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Total Expense Growth %'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 80,
+          "z": 5,
+          "width": 300,
+          "height": 86,
+          "config": "{\"name\": \"5abdb638269f4fddb8dc\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.EBITDA Margin %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"EBITDA Margin %\"}, \"Name\": \"_Measures.EBITDA Margin %\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Derived EBITDA Margin %'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 964,
+          "y": 80,
+          "z": 6,
+          "width": 300,
+          "height": 86,
+          "config": "{\"name\": \"dc955a30dbf741699176\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Net Profit Margin %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Net Profit Margin %\"}, \"Name\": \"_Measures.Net Profit Margin %\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'PAT Margin %'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 178,
+          "z": 7,
+          "width": 620,
+          "height": 290,
+          "config": "{\"name\": \"535af5610ecd4a5d8248\", \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"reporting_periods.fiscal_year\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Total Revenue (\\u20b9 Cr)\"}, {\"queryRef\": \"_Measures.Total Expenses (\\u20b9 Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"reporting_periods\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"fiscal_year\"}, \"Name\": \"reporting_periods.fiscal_year\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Revenue (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Total Revenue (\\u20b9 Cr)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Expenses (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Total Expenses (\\u20b9 Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Top'\"}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Revenue from Operations vs. Total Expenses (\\u20b9 Cr)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 178,
+          "z": 8,
+          "width": 616,
+          "height": 290,
+          "config": "{\"name\": \"f98576ac70f7489bb6f5\", \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"reporting_periods.fiscal_year\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Revenue Growth %\"}, {\"queryRef\": \"_Measures.Expense Growth %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"reporting_periods\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"fiscal_year\"}, \"Name\": \"reporting_periods.fiscal_year\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Revenue Growth %\"}, \"Name\": \"_Measures.Revenue Growth %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Expense Growth %\"}, \"Name\": \"_Measures.Expense Growth %\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Top'\"}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Revenue Growth % vs. Expense Growth % (Operating Leverage)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 480,
+          "z": 9,
+          "width": 1248,
+          "height": 224,
+          "config": "{\"name\": \"8c90cf28a9fe4dc78f7e\", \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"reporting_periods.fiscal_year\"}, {\"queryRef\": \"_Measures.Total Revenue (\\u20b9 Cr)\"}, {\"queryRef\": \"_Measures.Total Expenses (\\u20b9 Cr)\"}, {\"queryRef\": \"_Measures.Derived EBITDA (\\u20b9 Cr)\"}, {\"queryRef\": \"_Measures.EBITDA Margin %\"}, {\"queryRef\": \"_Measures.Net Profit / PAT (\\u20b9 Cr)\"}, {\"queryRef\": \"_Measures.Net Profit Margin %\"}, {\"queryRef\": \"_Measures.Cost Leverage Signal\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"reporting_periods\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"fiscal_year\"}, \"Name\": \"reporting_periods.fiscal_year\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Revenue (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Total Revenue (\\u20b9 Cr)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Expenses (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Total Expenses (\\u20b9 Cr)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Derived EBITDA (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Derived EBITDA (\\u20b9 Cr)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"EBITDA Margin %\"}, \"Name\": \"_Measures.EBITDA Margin %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Net Profit / PAT (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Net Profit / PAT (\\u20b9 Cr)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Net Profit Margin %\"}, \"Name\": \"_Measures.Net Profit Margin %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Cost Leverage Signal\"}, \"Name\": \"_Measures.Cost Leverage Signal\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'5-Year Profitability & Cost Leverage Comparison (Derived EBITDA excludes Other Income & Exceptional Items)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}"
+    },
+    {
+      "name": "ReportSection3",
+      "displayName": "3. Budget vs Actual",
+      "ordinal": 2,
+      "width": 1280,
+      "height": 720,
+      "displayOption": 1,
+      "visualContainers": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "width": 960,
+          "height": 68,
+          "config": "{\"name\": \"cbbf44f4d3394bb5811b\", \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"FINANCE360  |  Budget vs. Actual Variance\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontFamily\": \"Segoe UI\", \"fontSize\": \"18pt\", \"color\": \"#FFFFFF\"}}]}, {\"textRuns\": [{\"value\": \"ILLUSTRATIVE BUDGET ASSUMPTIONS \\u2014 NOT ACTUAL HUL INTERNAL BUDGETS (FY22\\u2013FY25, \\u20b9 Crore)\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"10pt\", \"color\": \"#CBD5E1\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 972,
+          "y": 10,
+          "z": 2,
+          "width": 294,
+          "height": 48,
+          "config": "{\"name\": \"78f2c73a33d2493e94b9\", \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"reporting_periods.fiscal_year\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"r\", \"Entity\": \"reporting_periods\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"fiscal_year\"}, \"Name\": \"reporting_periods.fiscal_year\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Basic'\"}}}}}], \"general\": [{\"properties\": {\"orientation\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 80,
+          "z": 3,
+          "width": 300,
+          "height": 86,
+          "config": "{\"name\": \"ef25d09df4fd46638a7f\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Revenue Variance (\\u20b9 Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Revenue Variance (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Revenue Variance (\\u20b9 Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Revenue Variance (vs. Illustrative Budget)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 332,
+          "y": 80,
+          "z": 4,
+          "width": 300,
+          "height": 86,
+          "config": "{\"name\": \"83ee1a5003f640edad7d\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.OpEx Variance (\\u20b9 Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"OpEx Variance (\\u20b9 Cr)\"}, \"Name\": \"_Measures.OpEx Variance (\\u20b9 Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'OpEx Variance (Negative = Favourable)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 80,
+          "z": 5,
+          "width": 300,
+          "height": 86,
+          "config": "{\"name\": \"9deb46db3df945ae89c2\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.EBITDA Variance (\\u20b9 Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"EBITDA Variance (\\u20b9 Cr)\"}, \"Name\": \"_Measures.EBITDA Variance (\\u20b9 Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Derived EBITDA Variance'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 964,
+          "y": 80,
+          "z": 6,
+          "width": 300,
+          "height": 86,
+          "config": "{\"name\": \"3d36a1b9c7984b5bbe64\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.OCF Variance (\\u20b9 Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"OCF Variance (\\u20b9 Cr)\"}, \"Name\": \"_Measures.OCF Variance (\\u20b9 Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Operating Cash Flow Variance'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 178,
+          "z": 7,
+          "width": 620,
+          "height": 280,
+          "config": "{\"name\": \"67be93665f454d2fa6dd\", \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"reporting_periods.fiscal_year\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Total Revenue (\\u20b9 Cr)\"}, {\"queryRef\": \"_Measures.Budget Revenue (\\u20b9 Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"reporting_periods\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"fiscal_year\"}, \"Name\": \"reporting_periods.fiscal_year\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Revenue (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Total Revenue (\\u20b9 Cr)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Budget Revenue (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Budget Revenue (\\u20b9 Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Top'\"}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Actual vs. Illustrative Budget Revenue (\\u20b9 Cr)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 178,
+          "z": 8,
+          "width": 616,
+          "height": 280,
+          "config": "{\"name\": \"635d8fd610644d85805f\", \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"reporting_periods.fiscal_year\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Derived EBITDA (\\u20b9 Cr)\"}, {\"queryRef\": \"_Measures.Budget EBITDA (\\u20b9 Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"reporting_periods\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"fiscal_year\"}, \"Name\": \"reporting_periods.fiscal_year\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Derived EBITDA (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Derived EBITDA (\\u20b9 Cr)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Budget EBITDA (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Budget EBITDA (\\u20b9 Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Top'\"}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Actual vs. Illustrative Budget Derived EBITDA (\\u20b9 Cr)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 470,
+          "z": 9,
+          "width": 1248,
+          "height": 234,
+          "config": "{\"name\": \"8cc6f2c1c0864872a0a0\", \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"reporting_periods.fiscal_year\"}, {\"queryRef\": \"_Measures.Budget Revenue (\\u20b9 Cr)\"}, {\"queryRef\": \"_Measures.Total Revenue (\\u20b9 Cr)\"}, {\"queryRef\": \"_Measures.Revenue Variance %\"}, {\"queryRef\": \"_Measures.Revenue Variance Status\"}, {\"queryRef\": \"_Measures.OpEx Variance (\\u20b9 Cr)\"}, {\"queryRef\": \"_Measures.OpEx Variance Status\"}, {\"queryRef\": \"_Measures.EBITDA Variance (\\u20b9 Cr)\"}, {\"queryRef\": \"_Measures.EBITDA Variance Status\"}, {\"queryRef\": \"_Measures.OCF Variance Status\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"reporting_periods\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"fiscal_year\"}, \"Name\": \"reporting_periods.fiscal_year\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Budget Revenue (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Budget Revenue (\\u20b9 Cr)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Revenue (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Total Revenue (\\u20b9 Cr)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Revenue Variance %\"}, \"Name\": \"_Measures.Revenue Variance %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Revenue Variance Status\"}, \"Name\": \"_Measures.Revenue Variance Status\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"OpEx Variance (\\u20b9 Cr)\"}, \"Name\": \"_Measures.OpEx Variance (\\u20b9 Cr)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"OpEx Variance Status\"}, \"Name\": \"_Measures.OpEx Variance Status\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"EBITDA Variance (\\u20b9 Cr)\"}, \"Name\": \"_Measures.EBITDA Variance (\\u20b9 Cr)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"EBITDA Variance Status\"}, \"Name\": \"_Measures.EBITDA Variance Status\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"OCF Variance Status\"}, \"Name\": \"_Measures.OCF Variance Status\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Budget vs. Actual Variance Summary (Illustrative Budget \\u2014 Not HUL Internal Budget)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}"
+    },
+    {
+      "name": "ReportSection4",
+      "displayName": "4. Working Capital & CF",
+      "ordinal": 3,
+      "width": 1280,
+      "height": 720,
+      "displayOption": 1,
+      "visualContainers": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "width": 960,
+          "height": 68,
+          "config": "{\"name\": \"7dc3e1a0420349398f57\", \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"FINANCE360  |  Working Capital & Cash Flow\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontFamily\": \"Segoe UI\", \"fontSize\": \"18pt\", \"color\": \"#FFFFFF\"}}]}, {\"textRuns\": [{\"value\": \"Liquidity Ratios, 2-Point Average Working Capital Days (FY22\\u2013FY25) & Free Cash Flow\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"10pt\", \"color\": \"#CBD5E1\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 972,
+          "y": 10,
+          "z": 2,
+          "width": 294,
+          "height": 48,
+          "config": "{\"name\": \"89cd3a3cc1904d30951d\", \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"reporting_periods.fiscal_year\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"r\", \"Entity\": \"reporting_periods\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"fiscal_year\"}, \"Name\": \"reporting_periods.fiscal_year\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Basic'\"}}}}}], \"general\": [{\"properties\": {\"orientation\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 80,
+          "z": 3,
+          "width": 196,
+          "height": 86,
+          "config": "{\"name\": \"452533ef439743c59789\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Current Assets (\\u20b9 Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Current Assets (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Current Assets (\\u20b9 Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Current Assets'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 224,
+          "y": 80,
+          "z": 4,
+          "width": 196,
+          "height": 86,
+          "config": "{\"name\": \"53fd620f3e0e4af68646\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Current Liabilities (\\u20b9 Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Current Liabilities (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Current Liabilities (\\u20b9 Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Current Liabilities'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 432,
+          "y": 80,
+          "z": 5,
+          "width": 196,
+          "height": 86,
+          "config": "{\"name\": \"6cc184abcdbc4b56a754\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Inventory Days (DIO)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Inventory Days (DIO)\"}, \"Name\": \"_Measures.Inventory Days (DIO)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Inventory Days (DIO)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 80,
+          "z": 6,
+          "width": 196,
+          "height": 86,
+          "config": "{\"name\": \"ce9d4430e7574b9fafaf\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Receivable Days (DSO)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Receivable Days (DSO)\"}, \"Name\": \"_Measures.Receivable Days (DSO)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Receivable Days (DSO)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 848,
+          "y": 80,
+          "z": 7,
+          "width": 196,
+          "height": 86,
+          "config": "{\"name\": \"226ef26dc70842c29034\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Payable Days (DPO)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Payable Days (DPO)\"}, \"Name\": \"_Measures.Payable Days (DPO)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Payable Days (DPO)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1056,
+          "y": 80,
+          "z": 8,
+          "width": 208,
+          "height": 86,
+          "config": "{\"name\": \"0ad0296226804c0b9349\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Cash Conversion Cycle (Days)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Cash Conversion Cycle (Days)\"}, \"Name\": \"_Measures.Cash Conversion Cycle (Days)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Cash Conversion Cycle'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}, \"alignment\": {\"expr\": {\"Literal\": {\"Value\": \"'center'\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 178,
+          "z": 9,
+          "width": 620,
+          "height": 310,
+          "config": "{\"name\": \"b25732c6781f4414a4bf\", \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"reporting_periods.fiscal_year\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Inventory Days (DIO)\"}, {\"queryRef\": \"_Measures.Receivable Days (DSO)\"}, {\"queryRef\": \"_Measures.Payable Days (DPO)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"reporting_periods\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"fiscal_year\"}, \"Name\": \"reporting_periods.fiscal_year\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Inventory Days (DIO)\"}, \"Name\": \"_Measures.Inventory Days (DIO)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Receivable Days (DSO)\"}, \"Name\": \"_Measures.Receivable Days (DSO)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Payable Days (DPO)\"}, \"Name\": \"_Measures.Payable Days (DPO)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Top'\"}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Working Capital Efficiency Days: DIO, DSO & DPO (FY22\\u2013FY25)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 178,
+          "z": 10,
+          "width": 616,
+          "height": 310,
+          "config": "{\"name\": \"11ead62e103e4e33a9b4\", \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"reporting_periods.fiscal_year\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Operating Cash Flow (\\u20b9 Cr)\"}, {\"queryRef\": \"_Measures.Free Cash Flow (\\u20b9 Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"reporting_periods\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"fiscal_year\"}, \"Name\": \"reporting_periods.fiscal_year\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Operating Cash Flow (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Operating Cash Flow (\\u20b9 Cr)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Free Cash Flow (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Free Cash Flow (\\u20b9 Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Top'\"}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Operating Cash Flow vs. Free Cash Flow (\\u20b9 Cr)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 500,
+          "z": 11,
+          "width": 1248,
+          "height": 204,
+          "config": "{\"name\": \"7bdec37a5bc743b3b1a8\", \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Methodology & Working Capital Interpretation\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontFamily\": \"Segoe UI\", \"fontSize\": \"11pt\", \"color\": \"#0F2942\"}}]}, {\"textRuns\": [{\"value\": \"\\u2022 2-Point Average Balances: DIO, DSO, and DPO use (Opening + Closing) / 2 for FY22\\u2013FY25; FY21 is BLANK (no FY20 opening balance fabricated).\\n\\u2022 Payable Days Proxy: Credit Purchases are not separately disclosed in HUL Annual Reports; COGS (Materials Consumed + Stock-in-Trade Purchases + Inventory Changes) is used as a documented industry-standard proxy.\\n\\u2022 Key Signal: Despite a structurally negative CCC (-60.0d in FY25), Receivable Days rose steadily from 13.9d (FY22) to 19.7d (FY25), while Current Ratio compressed from 1.66x (FY24) to 1.33x (FY25).\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9.5pt\", \"color\": \"#475569\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}"
+    },
+    {
+      "name": "ReportSection5",
+      "displayName": "5. Management Intelligence",
+      "ordinal": 4,
+      "width": 1280,
+      "height": 720,
+      "displayOption": 1,
+      "visualContainers": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "width": 960,
+          "height": 68,
+          "config": "{\"name\": \"28d53bc08aa24920bbf8\", \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"FINANCE360  |  Management Intelligence & Scenarios\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontFamily\": \"Segoe UI\", \"fontSize\": \"18pt\", \"color\": \"#FFFFFF\"}}]}, {\"textRuns\": [{\"value\": \"Rule-Based Early Warning Signals, Hypothetical 3-Scenario Sensitivity & Recommendations\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"10pt\", \"color\": \"#CBD5E1\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 972,
+          "y": 10,
+          "z": 2,
+          "width": 294,
+          "height": 48,
+          "config": "{\"name\": \"2c6e72cdc7534d888609\", \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"reporting_periods.fiscal_year\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"r\", \"Entity\": \"reporting_periods\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"fiscal_year\"}, \"Name\": \"reporting_periods.fiscal_year\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Basic'\"}}}}}], \"general\": [{\"properties\": {\"orientation\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 80,
+          "z": 3,
+          "width": 1248,
+          "height": 210,
+          "config": "{\"name\": \"6d4cdb73307447f4a960\", \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"reporting_periods.fiscal_year\"}, {\"queryRef\": \"_Measures.Revenue Growth %\"}, {\"queryRef\": \"_Measures.OCF Growth %\"}, {\"queryRef\": \"_Measures.OCF to PAT Ratio\"}, {\"queryRef\": \"_Measures.Current Ratio\"}, {\"queryRef\": \"_Measures.Cash Flow Divergence Flag\"}, {\"queryRef\": \"_Measures.Cost Leverage Signal\"}, {\"queryRef\": \"_Measures.Revenue Variance Status\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"reporting_periods\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"fiscal_year\"}, \"Name\": \"reporting_periods.fiscal_year\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Revenue Growth %\"}, \"Name\": \"_Measures.Revenue Growth %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"OCF Growth %\"}, \"Name\": \"_Measures.OCF Growth %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"OCF to PAT Ratio\"}, \"Name\": \"_Measures.OCF to PAT Ratio\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Current Ratio\"}, \"Name\": \"_Measures.Current Ratio\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Cash Flow Divergence Flag\"}, \"Name\": \"_Measures.Cash Flow Divergence Flag\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Cost Leverage Signal\"}, \"Name\": \"_Measures.Cost Leverage Signal\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Revenue Variance Status\"}, \"Name\": \"_Measures.Revenue Variance Status\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Rule-Based Financial Monitoring Signals (Monitoring Signals Only \\u2014 Not Proof of Distress or Fraud)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 302,
+          "z": 4,
+          "width": 620,
+          "height": 240,
+          "config": "{\"name\": \"c8b1895849484770b191\", \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"scenario_assumptions.scenario\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Scenario Projected EBITDA (\\u20b9 Cr)\"}, {\"queryRef\": \"_Measures.Scenario Projected OCF (\\u20b9 Cr)\"}, {\"queryRef\": \"_Measures.Scenario Projected FCF (\\u20b9 Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"scenario_assumptions\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"scenario\"}, \"Name\": \"scenario_assumptions.scenario\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Scenario Projected EBITDA (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Scenario Projected EBITDA (\\u20b9 Cr)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Scenario Projected OCF (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Scenario Projected OCF (\\u20b9 Cr)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Scenario Projected FCF (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Scenario Projected FCF (\\u20b9 Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Top'\"}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Hypothetical 1-Year Sensitivity Scenarios (Not HUL Forecasts)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 302,
+          "z": 5,
+          "width": 616,
+          "height": 240,
+          "config": "{\"name\": \"6ab7f02bdd754d9ca870\", \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"scenario_assumptions.scenario\"}, {\"queryRef\": \"_Measures.Scenario Projected Revenue (\\u20b9 Cr)\"}, {\"queryRef\": \"_Measures.Scenario Projected EBITDA (\\u20b9 Cr)\"}, {\"queryRef\": \"_Measures.Scenario Projected OCF (\\u20b9 Cr)\"}, {\"queryRef\": \"_Measures.Scenario Projected FCF (\\u20b9 Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"scenario_assumptions\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"scenario\"}, \"Name\": \"scenario_assumptions.scenario\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Scenario Projected Revenue (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Scenario Projected Revenue (\\u20b9 Cr)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Scenario Projected EBITDA (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Scenario Projected EBITDA (\\u20b9 Cr)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Scenario Projected OCF (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Scenario Projected OCF (\\u20b9 Cr)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Scenario Projected FCF (\\u20b9 Cr)\"}, \"Name\": \"_Measures.Scenario Projected FCF (\\u20b9 Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Scenario Sensitivity Table (Anchored on FY25 Actuals, \\u20b9 Cr)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 554,
+          "z": 6,
+          "width": 1248,
+          "height": 150,
+          "config": "{\"name\": \"6fc1c5968070448dbd4b\", \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Management Recommendations & Analytical Limitations\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontFamily\": \"Segoe UI\", \"fontSize\": \"11pt\", \"color\": \"#0F2942\"}}]}, {\"textRuns\": [{\"value\": \"\\u2022 Priority Investigation 1 (HIGH): Reconcile FY25 OCF drop (-23.16% YoY vs. +1.98% revenue) across trade receivables (+\\u20b9822 Cr), inventory build-up (+\\u20b9393 Cr), and direct tax payment timing.\\n\\u2022 Priority Investigation 2 (HIGH): Review the \\u20b93,658 Cr (+28.4%) increase in FY25 current liabilities driving Current Ratio compression (1.66x \\u2192 1.33x), and audit modern-trade / quick-commerce credit terms.\\n\\u2022 Limitations: 5-year historical comparison (FY21\\u2013FY25 pre-demerger Consolidated Ind AS; FY26 Ice Cream demerger excluded for comparability). Budgets and scenarios are illustrative FP&A assumptions.\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9.5pt\", \"color\": \"#475569\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#DCE3EC'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"6D\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}"
+    }
+  ]
+}
