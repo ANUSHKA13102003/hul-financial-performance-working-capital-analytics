@@ -2,13 +2,16 @@
 
 > *From reported financials to actionable business intelligence.*
 
+**Live Interactive Web Dashboard:** https://anushka13102003.github.io/hul-financial-performance-working-capital-analytics/  
+**Power BI Report:** [`powerbi/Finance360.pbix`](powerbi/Finance360.pbix) · **Notebook:** [`notebooks/Finance360_Analysis.ipynb`](notebooks/Finance360_Analysis.ipynb) · **Excel Workbook:** [`reports/Finance360_Financial_Analysis.xlsx`](reports/Finance360_Financial_Analysis.xlsx)
+
 ![Finance360 Executive Overview](powerbi/dashboard.png)
 
 ## Summary
 
 Profitability on an income statement can mask cash-flow and working-capital strain. **Finance360** is an end-to-end financial analytics project built on five audited consolidated financial years (**FY21–FY25**, Ind AS, ₹ crore) of **Hindustan Unilever Limited (HUL)** from official HUL Integrated Annual Reports. It connects the Income Statement, Balance Sheet, and Cash Flow Statement across a **PostgreSQL** schema, a **Python** validation and KPI engine, an executed **Jupyter Notebook**, a 5-sheet live-formula **Excel** workbook, and a 5-page interactive **Power BI** report (`Finance360.pbix`) with 66 DAX measures and a 5-indicator rule-based monitoring engine.
 
-**Tech Stack:** Power BI (`PBIX` / `PBIP`, 66 DAX measures) | PostgreSQL & SQL (CTEs, `LAG`, `JOIN`, `CASE WHEN`, `NULLIF`) | Python (`pandas`, `numpy`, `matplotlib`, `openpyxl`, `pytest`) | Jupyter Notebook | Excel
+**Tech Stack:** Power BI (`PBIX` / `PBIP`, 66 DAX measures, portable `ProjectRoot` Power Query parameter) | PostgreSQL & SQL (CTEs, `LAG`, `JOIN`, `CASE WHEN`, `NULLIF`) | Python (`pandas`, `numpy`, `matplotlib`, `openpyxl`, `pytest`) | Jupyter Notebook | Excel | Interactive Web Dashboard (HTML, CSS, Vanilla JS, Chart.js on GitHub Pages)
 
 ---
 
@@ -51,7 +54,7 @@ Packaged report: [`powerbi/Finance360.pbix`](powerbi/Finance360.pbix) | PDF expo
 
 ## Data Quality & 3-Way Reconciliation (DAX = SQL = Python)
 
-Every KPI is computed independently in **PostgreSQL SQL** ([`sql/analysis.sql`](sql/analysis.sql)), **Python** ([`src/metrics.py`](src/metrics.py)), and **Power BI DAX** ([`powerbi/dax_measures.dax`](powerbi/dax_measures.dax)), and cross-verified by 9 automated `pytest` tests ([`tests/test_metrics.py`](tests/test_metrics.py)) plus live ADOMD queries against Power BI Desktop:
+Every KPI is computed independently in **PostgreSQL SQL** ([`sql/analysis.sql`](sql/analysis.sql)), **Python** ([`src/metrics.py`](src/metrics.py)), and **Power BI DAX** ([`powerbi/dax_measures.dax`](powerbi/dax_measures.dax)), and cross-verified by **14 automated `pytest` tests** ([`tests/test_metrics.py`](tests/test_metrics.py)) plus live ADOMD queries against Power BI Desktop:
 
 | Fiscal Year | Revenue (₹ Cr) | Rev Growth % (DAX / SQL / Py) | Derived EBITDA (₹ Cr) | PAT (₹ Cr) | OCF (₹ Cr) | Current Ratio | CCC Days (DAX / SQL / Py) |
 | :---: | ---: | :---: | ---: | ---: | ---: | :---: | :---: |
@@ -82,16 +85,16 @@ During Power BI validation, the unfiltered Executive Overview card initially dis
 # 1. Install dependencies
 pip install -r requirements.txt
 
-# 2. Run data cleaning & reconciliation checks
-python src/pipeline.py
+# 2. Run data cleaning, reconciliation checks & export dashboard JSON
+python -m src.pipeline --export-dashboard
 
 # 3. Run Python KPI engine, budget variance & 3-scenario sensitivity
 python -m src.metrics
 
-# 4. Run 5-indicator rule-based Early Warning System
+# 4. Run 6-indicator explainable Early Warning System
 python -m src.alerts
 
-# 5. Run automated unit & SQL-vs-Python reconciliation tests (9/9)
+# 5. Run automated unit, JSON, PBIP portability & SQL-vs-Python tests (14/14)
 pytest -v
 
 # 6. (Optional) Load verified tables into PostgreSQL via DATABASE_URL
@@ -99,7 +102,8 @@ $env:DATABASE_URL = "postgresql://postgres:<password>@localhost:5432/finance360"
 python src/pipeline.py --load-db
 ```
 
-- **Open Power BI:** Double-click [`powerbi/Finance360.pbix`](powerbi/Finance360.pbix) in Power BI Desktop (data embedded, ready to interact). To edit the source model, open [`powerbi/pbip/Finance360.pbip`](powerbi/pbip/Finance360.pbip) and update the CSV folder path in Power Query Editor to point to your local `data/` directory if refreshing.
+- **Open Power BI:** Double-click [`powerbi/Finance360.pbix`](powerbi/Finance360.pbix) in Power BI Desktop (data embedded, ready to interact). To refresh from the portable source project, open [`powerbi/pbip/Finance360.pbip`](powerbi/pbip/Finance360.pbip), go to **Transform Data → Edit Parameters**, set `ProjectRoot` to your local clone folder, and click **Refresh**.
+- **Interactive Web Dashboard:** Open the live GitHub Pages dashboard at https://anushka13102003.github.io/hul-financial-performance-working-capital-analytics/ (powered by pipeline-generated [`dashboard/data/finance360_data.json`](dashboard/data/finance360_data.json) — distinct from Power BI Desktop).
 - **Open Notebook & Excel:** [`notebooks/Finance360_Analysis.ipynb`](notebooks/Finance360_Analysis.ipynb) (executed end-to-end with 4 charts) and [`reports/Finance360_Financial_Analysis.xlsx`](reports/Finance360_Financial_Analysis.xlsx) (5 sheets, 104 live formulas).
 
 ---

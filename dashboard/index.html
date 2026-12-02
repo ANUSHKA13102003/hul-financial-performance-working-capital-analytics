@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance360 — HUL Financial Performance, Cash Flow &amp; Working Capital Analytics</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">F360</div>
+        <div>
+          <h1>Finance360</h1>
+          <p class="tagline">HUL Financial Performance, Cash Flow &amp; Working Capital Analytics</p>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="pill pill-period" id="period-badge">Loading period...</span>
+        <span class="pill pill-basis" id="basis-badge">Consolidated Ind AS · ₹ Crore</span>
+      </div>
+    </div>
+    <nav class="subnav">
+      <div class="container subnav-inner">
+        <div class="nav-links">
+          <a href="#executive-overview">1. Executive Overview</a>
+          <a href="#profitability">2. Profitability &amp; Growth</a>
+          <a href="#working-capital">3. Working Capital &amp; Cash Flow</a>
+          <a href="#budget-scenarios">4. Budget &amp; Scenarios</a>
+          <a href="#management-alerts">5. Management Intelligence</a>
+        </div>
+        <div class="year-selector-wrap">
+          <label for="year-select">KPI Snapshot Year:</label>
+          <select id="year-select" aria-label="Select Fiscal Year"></select>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="disclaimer-banner" role="note">
+      <strong>Disclosure:</strong> <span id="disclaimer-text"></span>
+    </div>
+
+    <!-- SECTION 1: EXECUTIVE OVERVIEW -->
+    <section id="executive-overview" class="section">
+      <div class="section-header">
+        <div>
+          <h2>1. Executive Overview</h2>
+          <p class="section-sub" id="exec-context-label">Headline KPIs reflect selected fiscal year snapshot; charts display 5-year historical trend (FY21–FY25).</p>
+        </div>
+        <div class="cagr-pill">
+          <span class="cagr-label">FY21–FY25 Revenue CAGR</span>
+          <strong id="cagr-value">--</strong>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="exec-kpi-grid"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>5-Year Revenue, Derived EBITDA &amp; Operating Cash Flow (₹ Cr)</h3>
+          <p class="card-sub">Connects top-line growth against core operating profit and actual cash generation.</p>
+          <div class="chart-box"><canvas id="chart-exec-trend"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Profitability Margin Trajectory (FY21–FY25)</h3>
+          <p class="card-sub">Derived EBITDA Margin (excl. Other Income &amp; Exceptional Items) vs. Net Profit Margin &amp; FCF Margin.</p>
+          <div class="chart-box"><canvas id="chart-margin-trend"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PROFITABILITY & GROWTH -->
+    <section id="profitability" class="section">
+      <div class="section-header">
+        <div>
+          <h2>2. Profitability &amp; Growth</h2>
+          <p class="section-sub">Evaluates revenue momentum vs. expense growth spread and operating leverage.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Revenue from Operations vs. Total Expenses (₹ Cr)</h3>
+          <p class="card-sub">FY21–FY25 consolidated P&amp;L cost base.</p>
+          <div class="chart-box"><canvas id="chart-rev-exp"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Revenue Growth % vs. Expense Growth % (YoY)</h3>
+          <p class="card-sub">Negative spread (Expenses &gt; Revenue growth) signals operating margin compression.</p>
+          <div class="chart-box"><canvas id="chart-growth-spread"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <h3>5-Year Profitability &amp; Cash Conversion Schedule (₹ Crore)</h3>
+        <div class="table-wrap">
+          <table id="table-profitability"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: WORKING CAPITAL & CASH FLOW -->
+    <section id="working-capital" class="section">
+      <div class="section-header">
+        <div>
+          <h2>3. Working Capital &amp; Cash Flow</h2>
+          <p class="section-sub">2-point average working-capital efficiency days (FY22–FY25), liquidity ratios, and free cash flow.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Working Capital Efficiency Days: DIO, DSO, DPO &amp; CCC</h3>
+          <p class="card-sub">FY21 is intentionally blank (no FY20 opening balance fabricated). COGS proxies Credit Purchases in DPO.</p>
+          <div class="chart-box"><canvas id="chart-wc-days"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Operating Cash Flow vs. Free Cash Flow &amp; OCF/PAT Ratio</h3>
+          <p class="card-sub">Tracks whether reported accounting profit converts into cash after capital expenditure.</p>
+          <div class="chart-box"><canvas id="chart-cf-quality"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <h3>Liquidity &amp; Working Capital Efficiency Table (FY21–FY25)</h3>
+        <div class="table-wrap">
+          <table id="table-working-capital"></table>
+        </div>
+        <p class="footnote" id="dpo-proxy-note"></p>
+      </div>
+    </section>
+
+    <!-- SECTION 4: BUDGET & SCENARIO ANALYSIS -->
+    <section id="budget-scenarios" class="section">
+      <div class="section-header">
+        <div>
+          <h2>4. Budget &amp; Scenario Analysis</h2>
+          <p class="section-sub"><strong>Illustrative FP&amp;A Assumptions Only</strong> — not actual HUL internal budgets or management forecasts.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Actual vs. Illustrative Budget Revenue &amp; EBITDA (FY22–FY25)</h3>
+          <p class="card-sub">Demonstrates directional variance reporting (lower actual OpEx = Favourable).</p>
+          <div class="chart-box"><canvas id="chart-budget"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Interactive 1-Year Sensitivity Simulator (Anchored on FY25)</h3>
+          <p class="card-sub">Adjust assumptions to see live impact on Projected Revenue, EBITDA, OCF &amp; FCF (historical actuals remain unchanged).</p>
+          <div class="preset-row">
+            <button type="button" class="btn-preset" data-preset="Conservative">Conservative</button>
+            <button type="button" class="btn-preset active" data-preset="Base">Base</button>
+            <button type="button" class="btn-preset" data-preset="Optimistic">Optimistic</button>
+          </div>
+          <div class="slider-group">
+            <label>Revenue Growth (%): <strong id="lbl-rev-g">5.0%</strong></label>
+            <input type="range" id="sl-rev-g" min="-2" max="15" step="0.5" value="5" />
+          </div>
+          <div class="slider-group">
+            <label>EBITDA Margin Change (bps): <strong id="lbl-margin-bps">0 bps</strong></label>
+            <input type="range" id="sl-margin-bps" min="-200" max="200" step="10" value="0" />
+          </div>
+          <div class="slider-group">
+            <label>OCF Conversion Change (%): <strong id="lbl-ocf-conv">0.0%</strong></label>
+            <input type="range" id="sl-ocf-conv" min="-15" max="15" step="1" value="0" />
+          </div>
+          <div class="scenario-results" id="scenario-live-results"></div>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <h3>Illustrative Budget vs. Actual Variance Summary (FY22–FY25, ₹ Crore)</h3>
+        <div class="table-wrap">
+          <table id="table-budget"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: MANAGEMENT INTELLIGENCE & ALERTS -->
+    <section id="management-alerts" class="section">
+      <div class="section-header">
+        <div>
+          <h2>5. Management Intelligence &amp; Early Warning Signals</h2>
+          <p class="section-sub">Rule-based investigation prompts generated from verified historical ratios and documented thresholds — not insolvency or fraud predictions.</p>
+        </div>
+      </div>
+
+      <div class="alerts-grid" id="alerts-grid"></div>
+
+      <div class="card method-card">
+        <h3>Source Attribution, Comparability &amp; Data Quality</h3>
+        <div class="method-grid">
+          <div>
+            <h4>Primary Data Source</h4>
+            <p id="source-info"></p>
+            <p><a id="source-link" href="#" target="_blank" rel="noopener noreferrer">HUL Investor Relations — Integrated Annual Reports ↗</a></p>
+          </div>
+          <div>
+            <h4>FY26 Comparability Boundary</h4>
+            <p id="fy26-note"></p>
+          </div>
+          <div>
+            <h4>Pipeline Data Quality Check</h4>
+            <p id="dq-summary"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Finance360 — Independent Financial Analytics Portfolio Project (FY21–FY25 HUL Consolidated Ind AS)</span>
+      <a href="https://github.com/ANUSHKA13102003/hul-financial-performance-working-capital-analytics" target="_blank" rel="noopener noreferrer">View GitHub Repository, Power BI PBIX &amp; Code ↗</a>
+    </div>
+  </footer>
+</body>
+</html>

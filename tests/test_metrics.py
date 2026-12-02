@@ -12,6 +12,7 @@ Verifies:
 
 from __future__ import annotations
 
+import json
 import math
 import sqlite3
 import sys
@@ -31,6 +32,10 @@ from src.metrics import (
     safe_divide,
 )
 from src.pipeline import (
+    ACTUALS_NUMERIC_COLS,
+    BUDGET_NUMERIC_COLS,
+    DASHBOARD_JSON,
+    REQUIRED_BUDGET_LABEL,
     load_and_clean_actuals,
     load_and_clean_budget,
     run_data_quality_checks,
@@ -142,16 +147,83 @@ def test_budget_variance_classification(datasets):
 def test_early_warning_signals_fy25(datasets):
     _, _, metrics, variance = datasets
     alerts = evaluate_early_warnings(metrics, variance, target_year="FY25")
-    indicators = {a.indicator for a in alerts}
+    titles = {a.alert_title for a in alerts}
 
-    assert "Revenue vs. Operating Cash Flow Divergence" in indicators
-    assert "Receivable Days (DSO) Deterioration" in indicators
-    assert "Current Ratio Compression" in indicators
+    assert "Revenue vs. Operating Cash Flow Divergence" in titles
+    assert "Expenses Growing Faster Than Revenue" in titles
+    assert "Receivable Days (DSO) Deterioration" in titles
+    assert "Current Ratio Compression" in titles
+
+    # Verify every alert populates all required explainability fields
+    for a in alerts:
+        assert a.metric and a.threshold and a.source_period and a.business_interpretation and a.suggested_investigation
 
     # Ensure categories properly distinguish actual vs. illustrative budget alerts
     categories = {a.category for a in alerts}
     assert "Actual Financial Deterioration" in categories
     assert "Illustrative Budget Variance" in categories
+
+
+def test_alerts_never_fire_on_missing_data(datasets):
+    _, _, metrics, variance = datasets
+    masked = metrics.copy()
+    masked.loc[masked["fiscal_year"] == "FY25", ["ocf_growth_pct", "receivable_days", "inventory_days", "current_ratio", "rev_vs_exp_growth_spread_pct", "cash_conversion_cycle_days"]] = np.nan
+    empty_var = variance.iloc[0:0]
+    alerts = evaluate_early_warnings(masked, empty_var, target_year="FY25")
+    assert alerts == []
+
+
+def test_required_columns_types_and_source_consistency(datasets):
+    actuals, budget, _, _ = datasets
+    for col in ACTUALS_NUMERIC_COLS:
+        assert col in actuals.columns
+        assert pd.api.types.is_numeric_dtype(actuals[col])
+    for col in BUDGET_NUMERIC_COLS:
+        assert col in budget.columns
+        assert pd.api.types.is_numeric_dtype(budget[col])
+    assert actuals["source_url"].str.startswith("https://www.hul.co.in/").all()
+    assert (budget["budget_label"] == REQUIRED_BUDGET_LABEL).all()
+
+
+def test_new_analytical_ratios(datasets):
+    _, _, metrics, _ = datasets
+    fy25 = metrics.loc[metrics["fiscal_year"] == "FY25"].iloc[0]
+    assert fy25["fcf_margin_pct"] == pytest.approx(round(10632 / 63121 * 100, 2))
+    assert fy25["ocf_to_ebitda_ratio"] == pytest.approx(round(11886 / 14851, 2))
+    assert fy25["rev_vs_exp_growth_spread_pct"] == pytest.approx(round(1.98 - 2.54, 2))
+    assert fy25["working_capital_yoy_change"] == pytest.approx(5514 - 8445)
+    assert fy25["cash_divergence_flag"] == "WARNING: Revenue Up, OCF Down"
+
+
+def test_dashboard_json_consistency(datasets):
+    _, _, metrics, variance = datasets
+    assert DASHBOARD_JSON.exists(), "dashboard/data/finance360_data.json must exist"
+    data = json.loads(DASHBOARD_JSON.read_text(encoding="utf-8"))
+    s = data["summary_fy25"]
+    fy25 = metrics.loc[metrics["fiscal_year"] == "FY25"].iloc[0]
+    assert s["revenue_from_operations"] == pytest.approx(fy25["revenue_from_operations"])
+    assert s["revenue_growth_pct"] == pytest.approx(1.98)
+    assert s["revenue_cagr_fy21_fy25_pct"] == pytest.approx(7.64)
+    assert s["ebitda"] == pytest.approx(14851.0)
+    assert s["profit_after_tax"] == pytest.approx(10671.0)
+    assert s["operating_cash_flow"] == pytest.approx(11886.0)
+    assert s["free_cash_flow"] == pytest.approx(10632.0)
+    assert s["current_ratio"] == pytest.approx(1.33)
+    assert s["cash_conversion_cycle_days"] == pytest.approx(-60.1)
+    assert len(data["historical"]) == 5
+    assert len(data["budget_variance"]) == len(variance)
+    assert len(data["scenarios"]) == 3
+    assert len(data["alerts"]) >= 4
+
+
+def test_no_local_absolute_paths_in_pbip():
+    pbip_dir = Path(__file__).resolve().parent.parent / "powerbi" / "pbip"
+    for p in pbip_dir.rglob("*.bim"):
+        text = p.read_text(encoding="utf-8")
+        assert "E:\\\\FINANCE360" not in text
+        assert "E:\\FINANCE360" not in text
+        assert "C:\\\\Users" not in text
+        assert "ProjectRoot" in text
 
 
 def test_scenario_analysis_ordering(datasets):
