@@ -108,7 +108,7 @@ pytest -v
 
 ## 10. Power BI Report Access & Setup
 
-The complete 5-page Power BI report (data model, 64 DAX measures including FY25 Executive Snapshot KPIs and FY21–FY25 Revenue CAGR, Navy/Blue/Teal corporate theme, year slicer, and all 5 pages) is provided as an official **Power BI Project (PBIP)** at [`powerbi/pbip/Finance360.pbip`](powerbi/pbip/Finance360.pbip), with standalone DAX definitions in [`powerbi/dax_measures.dax`](powerbi/dax_measures.dax).
+The complete 5-page Power BI report (data model, 66 DAX measures including FY25 Executive Snapshot KPIs across Pages 1–4 and FY21–FY25 Revenue CAGR of 7.64%, Navy/Blue/Teal corporate theme, year slicer, and all 5 pages) is provided as an official **Power BI Project (PBIP)** at [`powerbi/pbip/Finance360.pbip`](powerbi/pbip/Finance360.pbip), with standalone DAX definitions in [`powerbi/dax_measures.dax`](powerbi/dax_measures.dax). *(Note: Power Query CSV paths default to `E:\FINANCE360\data\`; update the path in Power Query Editor if cloned to a different directory.)*
 
 **To save as a binary `.pbix` in Power BI Desktop:**
 1. Open `powerbi/pbip/Finance360.pbip` in **Power BI Desktop**.

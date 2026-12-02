@@ -158,6 +158,26 @@ def test_scenario_analysis_ordering(datasets):
     assert scenarios.loc["Base", "projected_ebitda"] < scenarios.loc["Optimistic", "projected_ebitda"]
 
 
+def test_revenue_growth_and_cagr_definitions(datasets):
+    """Verify FY21 YoY is NaN (never fabricated), FY25 YoY is 1.98%, no-slicer snapshot = FY25, and 5-yr CAGR = 7.64%."""
+    _, _, metrics, _ = datasets
+    fy21 = metrics.loc[metrics["fiscal_year"] == "FY21"].iloc[0]
+    fy25 = metrics.loc[metrics["fiscal_year"] == "FY25"].iloc[0]
+
+    assert pd.isna(fy21["revenue_growth_pct"])
+    assert fy25["revenue_growth_pct"] == pytest.approx(1.98, abs=0.01)
+
+    # Latest-year snapshot (equivalent to unfiltered Executive Overview card) must match FY25, not 5-yr sum
+    latest = metrics.sort_values("period_end_date").iloc[-1]
+    assert latest["fiscal_year"] == "FY25"
+    assert latest["revenue_from_operations"] == pytest.approx(63121.0)
+    assert latest["revenue_growth_pct"] == pytest.approx(1.98, abs=0.01)
+
+    # FY21–FY25 4-interval CAGR: (63121 / 47028)^(1/4) - 1 = 7.64%
+    cagr_pct = round(((fy25["revenue_from_operations"] / fy21["revenue_from_operations"]) ** (1 / 4) - 1) * 100, 2)
+    assert cagr_pct == pytest.approx(7.64, abs=0.01)
+
+
 def test_sql_vs_python_consistency(datasets):
     """Verify sql/analysis.sql formulas produce identical results to Python metrics.py."""
     actuals, budget, metrics, variance = datasets
