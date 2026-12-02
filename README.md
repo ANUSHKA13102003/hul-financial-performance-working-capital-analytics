@@ -17,11 +17,31 @@ Profitability metrics alone can mask cash-flow and working-capital stress. **Fin
 
 **Objectives:** Deliver a reproducible, interview-explainable workflow spanning verified raw filings → Python validation & PostgreSQL → dual SQL/Python KPI reconciliation → interactive Jupyter Notebook & Excel analysis → 5-page Power BI report & early-warning signals.
 
-## 2. Executive Dashboard Preview
+## 2. Power BI Executive Dashboard
 
-![Finance360 Executive Dashboard](powerbi/dashboard.png)
+![Finance360 Executive Overview](powerbi/dashboard.png)
 
-*(Executive summary visual rendered directly from verified FY21–FY25 HUL consolidated outputs. The complete 5-page interactive Power BI Project is in [`powerbi/pbip/Finance360.pbip`](powerbi/pbip/Finance360.pbip); see [Power BI Access & Setup](#10-power-bi-report-access--setup) below to save `Finance360.pbix` and export all 5 page screenshots into `powerbi/screenshots/`.)*
+*(Genuine Power BI Desktop Executive Overview exported from [`powerbi/Finance360.pbix`](powerbi/Finance360.pbix) / [`powerbi/Finance360.pdf`](powerbi/Finance360.pdf). All 5 interactive report pages are shown below.)*
+
+<details>
+<summary><strong>View All 5 Power BI Report Pages (Click to Expand)</strong></summary>
+
+#### Page 1 — Executive Overview
+![Executive Overview](powerbi/screenshots/01_executive_overview.png)
+
+#### Page 2 — Profitability & Financial Performance
+![Profitability](powerbi/screenshots/02_profitability.png)
+
+#### Page 3 — Budget vs. Actual Variance (Illustrative Budget)
+![Budget vs Actual](powerbi/screenshots/03_budget_vs_actual.png)
+
+#### Page 4 — Working Capital & Cash Flow
+![Working Capital & Cash Flow](powerbi/screenshots/04_working_capital_cash_flow.png)
+
+#### Page 5 — Management Intelligence & Scenarios
+![Management Intelligence](powerbi/screenshots/05_management_intelligence.png)
+
+</details>
 
 ## 3. Technology Stack
 
@@ -53,7 +73,7 @@ flowchart LR
 ## 6. Verified Financial Findings (FY21–FY25 Consolidated Actuals)
 
 1. **FY25 Profit-to-Cash Divergence:** Consolidated Revenue grew **+1.98%** (₹61,896 Cr → ₹63,121 Cr) and Net Profit (PAT) grew **+3.78%** (₹10,282 Cr → ₹10,671 Cr), yet **Operating Cash Flow dropped -23.16%** (₹15,469 Cr → ₹11,886 Cr) and Free Cash Flow fell **-24.06%** (₹14,001 Cr → ₹10,632 Cr), reducing **OCF/PAT conversion from 1.50x to 1.11x**.
-2. **Working Capital & Liquidity Stretch Behind a Negative CCC:** While HUL maintains a structurally negative Cash Conversion Cycle (**-60.0 days** in FY25, supported by 130.1 Payable Days), **Receivable Days (DSO) lengthened every consecutive year** from **13.9 days (FY22) → 19.7 days (FY25)** (+5.8 days; closing trade receivables +27.4% YoY in FY25), closing inventories grew **+9.8% YoY**, and **Current Ratio compressed from 1.66x (FY24) to 1.33x (FY25)**.
+2. **Working Capital & Liquidity Stretch Behind a Negative CCC:** While HUL maintains a structurally negative Cash Conversion Cycle (**-60.1 days** in FY25, supported by 130.1 Payable Days), **Receivable Days (DSO) lengthened every consecutive year** from **13.9 days (FY22) → 19.7 days (FY25)** (+5.8 days; closing trade receivables +27.4% YoY in FY25), closing inventories grew **+9.8% YoY**, and **Current Ratio compressed from 1.66x (FY24) to 1.33x (FY25)**.
 3. **Expense Growth Outpacing Revenue:** Total Expenses grew **+2.54%** in FY25 vs. Revenue growth of **+1.98%**, moderating **Derived EBITDA Margin** by **16 bps** (23.69% → 23.53%) and **-119 bps** across the 5-year window (24.72% in FY21 → 23.53% in FY25).
 
 ## 7. Key Financial KPIs & SQL/Python Methodology
@@ -108,13 +128,9 @@ pytest -v
 
 ## 10. Power BI Report Access & Setup
 
-The complete 5-page Power BI report (data model, 66 DAX measures including FY25 Executive Snapshot KPIs across Pages 1–4 and FY21–FY25 Revenue CAGR of 7.64%, Navy/Blue/Teal corporate theme, year slicer, and all 5 pages) is provided as an official **Power BI Project (PBIP)** at [`powerbi/pbip/Finance360.pbip`](powerbi/pbip/Finance360.pbip), with standalone DAX definitions in [`powerbi/dax_measures.dax`](powerbi/dax_measures.dax). *(Note: Power Query CSV paths default to `E:\FINANCE360\data\`; update the path in Power Query Editor if cloned to a different directory.)*
-
-**To save as a binary `.pbix` in Power BI Desktop:**
-1. Open `powerbi/pbip/Finance360.pbip` in **Power BI Desktop**.
-2. Click **Refresh** to load `data/hul_financials.csv` and `data/illustrative_budget.csv`.
-3. Press **Ctrl + Shift + S** (File → Save As) → save as `powerbi/Finance360.pbix`.
-4. Navigate through all 5 pages (`1. Executive Overview`, `2. Profitability`, `3. Budget vs Actual`, `4. Working Capital & CF`, `5. Management Intelligence`) and export page screenshots to `powerbi/screenshots/`.
+- **Packaged Interactive Report:** Open [`powerbi/Finance360.pbix`](powerbi/Finance360.pbix) directly in **Power BI Desktop** (data embedded; all 5 pages and 66 DAX measures ready to explore).
+- **PDF Export & Page Screenshots:** [`powerbi/Finance360.pdf`](powerbi/Finance360.pdf) and 200-DPI PNG captures in `powerbi/screenshots/`.
+- **Source PBIP Project & DAX:** [`powerbi/pbip/Finance360.pbip`](powerbi/pbip/Finance360.pbip) and [`powerbi/dax_measures.dax`](powerbi/dax_measures.dax) (66 synced measures including FY25 Executive Snapshot KPIs across Pages 1–4 and FY21–FY25 Revenue CAGR of 7.64%). *(Note: Power Query CSV paths default to `E:\FINANCE360\data\`; update the path in Power Query Editor if refreshing from a different directory.)*
 
 ## 11. Analytical Limitations
 
@@ -147,10 +163,12 @@ FINANCE360/
 │   ├── metrics.py                             # Independent KPI, variance & scenario engine
 │   └── alerts.py                              # 5-indicator rule-based Early Warning System
 ├── powerbi/
-│   ├── pbip/Finance360.pbip                   # Complete 5-page Power BI Project (model + report)
-│   ├── dax_measures.dax                       # Standalone DAX measures for all 5 pages
-│   ├── dashboard.png                          # Executive dashboard preview
-│   └── screenshots/                           # Directory for Power BI Desktop page captures
+│   ├── Finance360.pbix                        # Packaged 5-page Power BI Desktop report (~135 KB)
+│   ├── Finance360.pdf                         # 5-page PDF export from Power BI Desktop
+│   ├── pbip/Finance360.pbip                   # Source Power BI Project (model + report)
+│   ├── dax_measures.dax                       # 66 synced DAX measures for all 5 pages
+│   ├── dashboard.png                          # Executive Overview screenshot
+│   └── screenshots/                           # 200-DPI PNG captures of all 5 report pages
 └── tests/
     └── test_metrics.py                        # 8 unit & SQL-vs-Python consistency tests
 ```

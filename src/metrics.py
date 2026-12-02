@@ -76,12 +76,15 @@ def compute_financial_metrics(actuals_df: pd.DataFrame) -> pd.DataFrame:
     avg_receivables = (df["trade_receivables"].shift(1) + df["trade_receivables"]) / 2.0
     avg_payables = (df["trade_payables"].shift(1) + df["trade_payables"]) / 2.0
 
-    df["inventory_days"] = (safe_divide(avg_inventories, df["cogs"]) * 365.0).round(1)
-    df["receivable_days"] = (safe_divide(avg_receivables, df["revenue_from_operations"]) * 365.0).round(1)
-    df["payable_days"] = (safe_divide(avg_payables, df["cogs"]) * 365.0).round(1)
-    df["cash_conversion_cycle_days"] = (
-        df["inventory_days"] + df["receivable_days"] - df["payable_days"]
-    ).round(1)
+    inv_days_raw = safe_divide(avg_inventories, df["cogs"]) * 365.0
+    rec_days_raw = safe_divide(avg_receivables, df["revenue_from_operations"]) * 365.0
+    pay_days_raw = safe_divide(avg_payables, df["cogs"]) * 365.0
+
+    df["inventory_days"] = inv_days_raw.round(1)
+    df["receivable_days"] = rec_days_raw.round(1)
+    df["payable_days"] = pay_days_raw.round(1)
+    # Compute CCC from unrounded components, then round to 1 decimal (matches SQL & Power BI DAX)
+    df["cash_conversion_cycle_days"] = (inv_days_raw + rec_days_raw - pay_days_raw).round(1)
 
     return df
 

@@ -105,12 +105,15 @@ def test_liquidity_and_working_capital_days(datasets):
     assert fy25["current_ratio"] == pytest.approx(round(22051 / 16537, 2))
     assert fy25["quick_ratio"] == pytest.approx(round((22051 - 4415) / 16537, 2))
 
-    # FY25 Average-balance working-capital days
+    # FY25 Average-balance working-capital days (CCC computed from unrounded intermediates, matching SQL & DAX)
     fy25_cogs = 19458 + 11273 - 153  # 30,578
-    expected_inv_days = round(((4022 + 4415) / 2) / fy25_cogs * 365, 1)
-    expected_rec_days = round(((2997 + 3819) / 2) / 63121 * 365, 1)
-    expected_pay_days = round(((10486 + 11315) / 2) / fy25_cogs * 365, 1)
-    expected_ccc = round(expected_inv_days + expected_rec_days - expected_pay_days, 1)
+    inv_raw = ((4022 + 4415) / 2) / fy25_cogs * 365
+    rec_raw = ((2997 + 3819) / 2) / 63121 * 365
+    pay_raw = ((10486 + 11315) / 2) / fy25_cogs * 365
+    expected_inv_days = round(inv_raw, 1)
+    expected_rec_days = round(rec_raw, 1)
+    expected_pay_days = round(pay_raw, 1)
+    expected_ccc = round(inv_raw + rec_raw - pay_raw, 1)
 
     assert fy25["inventory_days"] == pytest.approx(expected_inv_days)
     assert fy25["receivable_days"] == pytest.approx(expected_rec_days)

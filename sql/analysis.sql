@@ -135,15 +135,9 @@ wc_days AS (
         (current_assets - current_liabilities) AS working_capital,
         ROUND(current_assets / NULLIF(current_liabilities, 0), 2) AS current_ratio,
         ROUND((current_assets - inventories) / NULLIF(current_liabilities, 0), 2) AS quick_ratio,
-        ROUND(
-            ((open_inventories + inventories) / 2.0) / NULLIF(cogs, 0) * 365, 1
-        ) AS inventory_days,
-        ROUND(
-            ((open_receivables + trade_receivables) / 2.0) / NULLIF(revenue_from_operations, 0) * 365, 1
-        ) AS receivable_days,
-        ROUND(
-            ((open_payables + trade_payables) / 2.0) / NULLIF(cogs, 0) * 365, 1
-        ) AS payable_days
+        (((open_inventories + inventories) / 2.0) / NULLIF(cogs, 0) * 365) AS inventory_days_raw,
+        (((open_receivables + trade_receivables) / 2.0) / NULLIF(revenue_from_operations, 0) * 365) AS receivable_days_raw,
+        (((open_payables + trade_payables) / 2.0) / NULLIF(cogs, 0) * 365) AS payable_days_raw
     FROM wc_base
 )
 SELECT
@@ -151,10 +145,10 @@ SELECT
     working_capital,
     current_ratio,
     quick_ratio,
-    inventory_days,
-    receivable_days,
-    payable_days,
-    ROUND(inventory_days + receivable_days - payable_days, 1) AS cash_conversion_cycle_days
+    ROUND(inventory_days_raw, 1) AS inventory_days,
+    ROUND(receivable_days_raw, 1) AS receivable_days,
+    ROUND(payable_days_raw, 1) AS payable_days,
+    ROUND(inventory_days_raw + receivable_days_raw - payable_days_raw, 1) AS cash_conversion_cycle_days
 FROM wc_days
 ORDER BY period_end_date;
 
