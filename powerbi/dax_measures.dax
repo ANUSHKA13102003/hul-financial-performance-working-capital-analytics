@@ -30,9 +30,15 @@ RETURN
     )
 
 Revenue Growth % =
+VAR CurrentDate = MAX ( reporting_periods[period_end_date] )
+VAR CurrentRev =
+    CALCULATE (
+        [Total Revenue (₹ Cr)],
+        FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate )
+    )
 VAR PrevRev = [Previous Year Revenue (₹ Cr)]
 RETURN
-    DIVIDE ( [Total Revenue (₹ Cr)] - PrevRev, PrevRev )
+    DIVIDE ( CurrentRev - PrevRev, PrevRev )
 
 Total Expenses (₹ Cr) =
 SUM ( financial_actuals[total_expenses] )
@@ -51,9 +57,15 @@ RETURN
     )
 
 Expense Growth % =
+VAR CurrentDate = MAX ( reporting_periods[period_end_date] )
+VAR CurrentExp =
+    CALCULATE (
+        [Total Expenses (₹ Cr)],
+        FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate )
+    )
 VAR PrevExp = [Previous Year Expenses (₹ Cr)]
 RETURN
-    DIVIDE ( [Total Expenses (₹ Cr)] - PrevExp, PrevExp )
+    DIVIDE ( CurrentExp - PrevExp, PrevExp )
 
 Operating Expenses Excl D&A & Finance (₹ Cr) =
 SUMX (
@@ -106,9 +118,15 @@ RETURN
     )
 
 OCF Growth % =
+VAR CurrentDate = MAX ( reporting_periods[period_end_date] )
+VAR CurrentOCF =
+    CALCULATE (
+        [Operating Cash Flow (₹ Cr)],
+        FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate )
+    )
 VAR PrevOCF = [Previous Year OCF (₹ Cr)]
 RETURN
-    DIVIDE ( [Operating Cash Flow (₹ Cr)] - PrevOCF, PrevOCF )
+    DIVIDE ( CurrentOCF - PrevOCF, PrevOCF )
 
 
 // -----------------------------------------------------------------------------
@@ -298,3 +316,43 @@ IF (
         "Positive Leverage"
     )
 )
+
+
+// -----------------------------------------------------------------------------
+// EXECUTIVE OVERVIEW — LATEST / SELECTED YEAR SNAPSHOT KPIs (DEFAULTS TO FY25)
+// Prevents multi-year summation on headline KPI cards when no slicer is active.
+// -----------------------------------------------------------------------------
+
+FY21–FY25 Revenue CAGR % =
+VAR StartRev = CALCULATE ( [Total Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[fiscal_year] = "FY21" ) )
+VAR EndRev = CALCULATE ( [Total Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[fiscal_year] = "FY25" ) )
+RETURN
+    IF ( ISBLANK ( StartRev ) || StartRev <= 0, BLANK (), POWER ( DIVIDE ( EndRev, StartRev ), 0.25 ) - 1 )
+
+Executive Revenue (₹ Cr) =
+VAR TargetDate = MAX ( reporting_periods[period_end_date] )
+RETURN CALCULATE ( [Total Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
+
+Executive Derived EBITDA (₹ Cr) =
+VAR TargetDate = MAX ( reporting_periods[period_end_date] )
+RETURN CALCULATE ( [Derived EBITDA (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
+
+Executive PAT (₹ Cr) =
+VAR TargetDate = MAX ( reporting_periods[period_end_date] )
+RETURN CALCULATE ( [Net Profit / PAT (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
+
+Executive OCF (₹ Cr) =
+VAR TargetDate = MAX ( reporting_periods[period_end_date] )
+RETURN CALCULATE ( [Operating Cash Flow (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
+
+Executive FCF (₹ Cr) =
+VAR TargetDate = MAX ( reporting_periods[period_end_date] )
+RETURN CALCULATE ( [Free Cash Flow (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
+
+Executive Current Ratio =
+VAR TargetDate = MAX ( reporting_periods[period_end_date] )
+RETURN CALCULATE ( [Current Ratio], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )
+
+Executive CCC (Days) =
+VAR TargetDate = MAX ( reporting_periods[period_end_date] )
+RETURN CALCULATE ( [Cash Conversion Cycle (Days)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )

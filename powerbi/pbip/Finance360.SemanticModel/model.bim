@@ -381,7 +381,7 @@
           },
           {
             "name": "Revenue Growth %",
-            "expression": "VAR PrevRev = [Previous Year Revenue (₹ Cr)] RETURN DIVIDE ( [Total Revenue (₹ Cr)] - PrevRev, PrevRev )",
+            "expression": "VAR CurrentDate = MAX ( reporting_periods[period_end_date] )\nVAR CurrentRev = CALCULATE ( [Total Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate ) )\nVAR PrevRev = [Previous Year Revenue (₹ Cr)]\nRETURN DIVIDE ( CurrentRev - PrevRev, PrevRev )",
             "formatString": "0.00%"
           },
           {
@@ -396,7 +396,7 @@
           },
           {
             "name": "Expense Growth %",
-            "expression": "VAR PrevExp = [Previous Year Expenses (₹ Cr)] RETURN DIVIDE ( [Total Expenses (₹ Cr)] - PrevExp, PrevExp )",
+            "expression": "VAR CurrentDate = MAX ( reporting_periods[period_end_date] )\nVAR CurrentExp = CALCULATE ( [Total Expenses (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate ) )\nVAR PrevExp = [Previous Year Expenses (₹ Cr)]\nRETURN DIVIDE ( CurrentExp - PrevExp, PrevExp )",
             "formatString": "0.00%"
           },
           {
@@ -451,7 +451,7 @@
           },
           {
             "name": "OCF Growth %",
-            "expression": "VAR PrevOCF = [Previous Year OCF (₹ Cr)] RETURN DIVIDE ( [Operating Cash Flow (₹ Cr)] - PrevOCF, PrevOCF )",
+            "expression": "VAR CurrentDate = MAX ( reporting_periods[period_end_date] )\nVAR CurrentOCF = CALCULATE ( [Operating Cash Flow (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = CurrentDate ) )\nVAR PrevOCF = [Previous Year OCF (₹ Cr)]\nRETURN DIVIDE ( CurrentOCF - PrevOCF, PrevOCF )",
             "formatString": "0.00%"
           },
           {
@@ -642,6 +642,46 @@
             "name": "Scenario Projected FCF (₹ Cr)",
             "expression": "[Scenario Projected OCF (₹ Cr)] - ( [Scenario Projected Revenue (₹ Cr)] * [Latest FY25 CapEx Ratio] )",
             "formatString": "₹#,0"
+          },
+          {
+            "name": "FY21–FY25 Revenue CAGR %",
+            "expression": "VAR StartRev = CALCULATE ( [Total Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[fiscal_year] = \"FY21\" ) )\nVAR EndRev = CALCULATE ( [Total Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[fiscal_year] = \"FY25\" ) )\nRETURN IF ( ISBLANK ( StartRev ) || StartRev <= 0, BLANK (), POWER ( DIVIDE ( EndRev, StartRev ), 0.25 ) - 1 )",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Executive Revenue (₹ Cr)",
+            "expression": "VAR TargetDate = MAX ( reporting_periods[period_end_date] )\nRETURN CALCULATE ( [Total Revenue (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Executive Derived EBITDA (₹ Cr)",
+            "expression": "VAR TargetDate = MAX ( reporting_periods[period_end_date] )\nRETURN CALCULATE ( [Derived EBITDA (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Executive PAT (₹ Cr)",
+            "expression": "VAR TargetDate = MAX ( reporting_periods[period_end_date] )\nRETURN CALCULATE ( [Net Profit / PAT (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Executive OCF (₹ Cr)",
+            "expression": "VAR TargetDate = MAX ( reporting_periods[period_end_date] )\nRETURN CALCULATE ( [Operating Cash Flow (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Executive FCF (₹ Cr)",
+            "expression": "VAR TargetDate = MAX ( reporting_periods[period_end_date] )\nRETURN CALCULATE ( [Free Cash Flow (₹ Cr)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Executive Current Ratio",
+            "expression": "VAR TargetDate = MAX ( reporting_periods[period_end_date] )\nRETURN CALCULATE ( [Current Ratio], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )",
+            "formatString": "0.00\"x\""
+          },
+          {
+            "name": "Executive CCC (Days)",
+            "expression": "VAR TargetDate = MAX ( reporting_periods[period_end_date] )\nRETURN CALCULATE ( [Cash Conversion Cycle (Days)], FILTER ( ALL ( reporting_periods ), reporting_periods[period_end_date] = TargetDate ) )",
+            "formatString": "0.0"
           }
         ],
         "partitions": [
