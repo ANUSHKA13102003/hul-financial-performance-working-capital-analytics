@@ -1,0 +1,5 @@
+fiscal_year,budget_label,unit,budget_revenue,budget_operating_expenses,budget_ebitda,budget_operating_cash_flow,assumption_notes
+FY22,Illustrative budget assumptions — not actual HUL internal budgets,INR Crore,51000,38500,12500,9800,Assumed +8.4% revenue growth over FY21 actuals and 24.5% target EBITDA margin
+FY23,Illustrative budget assumptions — not actual HUL internal budgets,INR Crore,58000,43900,14100,11000,Assumed +10.6% revenue growth over FY22 actuals and 24.3% target EBITDA margin
+FY24,Illustrative budget assumptions — not actual HUL internal budgets,INR Crore,63500,48100,15400,12200,Assumed +4.8% revenue growth over FY23 actuals and 24.3% target EBITDA margin
+FY25,Illustrative budget assumptions — not actual HUL internal budgets,INR Crore,65000,49200,15800,13500,Assumed +5.0% revenue growth over FY24 actuals and 24.3% target EBITDA margin

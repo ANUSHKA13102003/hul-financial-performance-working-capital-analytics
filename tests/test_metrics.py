@@ -1,0 +1,240 @@
+"""
+Finance360 — Unit & Financial Validation Tests.
+
+Verifies:
+1. Data quality & accounting reconciliation on verified HUL FY21–FY25 actuals.
+2. Exact financial formulas (Revenue Growth, EBITDA Margin, Net Margin,
+   Current/Quick Ratios, Average-Balance Working Capital Days & CCC, FCF).
+3. Zero-denominator and missing-value safety (no silent 0 replacement).
+4. Favourable / Unfavourable budget variance sign logic (Revenue vs. Expense).
+5. Early warning alert triggering on FY25 real-world cash/working-capital divergence.
+"""
+
+from __future__ import annotations
+
+import math
+import sqlite3
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from src.alerts import evaluate_early_warnings
+from src.metrics import (
+    compute_budget_variance,
+    compute_financial_metrics,
+    run_scenario_analysis,
+    safe_divide,
+)
+from src.pipeline import (
+    load_and_clean_actuals,
+    load_and_clean_budget,
+    run_data_quality_checks,
+)
+
+
+@pytest.fixture(scope="module")
+def datasets():
+    actuals = load_and_clean_actuals()
+    budget = load_and_clean_budget()
+    metrics = compute_financial_metrics(actuals)
+    variance = compute_budget_variance(metrics, budget)
+    return actuals, budget, metrics, variance
+
+
+def test_data_quality_and_reconciliation(datasets):
+    actuals, budget, _, _ = datasets
+    report = run_data_quality_checks(actuals, budget)
+    assert report["passed"] is True, f"Data quality issues: {report['issues']}"
+    assert report["actuals_row_count"] == 5
+    assert report["budget_row_count"] == 4
+    assert report["fiscal_years"] == ["FY21", "FY22", "FY23", "FY24", "FY25"]
+
+
+def test_safe_divide_handles_zero_and_nan():
+    assert math.isnan(safe_divide(100, 0))
+    assert math.isnan(safe_divide(100, np.nan))
+    assert safe_divide(50, 200) == pytest.approx(0.25)
+
+    series_res = safe_divide(pd.Series([10, 20]), pd.Series([2, 0]))
+    assert series_res.iloc[0] == pytest.approx(5.0)
+    assert pd.isna(series_res.iloc[1])
+
+
+def test_fy25_profitability_and_cash_flow_formulas(datasets):
+    _, _, metrics, _ = datasets
+    fy25 = metrics.loc[metrics["fiscal_year"] == "FY25"].iloc[0]
+    fy24 = metrics.loc[metrics["fiscal_year"] == "FY24"].iloc[0]
+
+    # Revenue growth: (63121 - 61896) / 61896 * 100 = 1.98%
+    expected_rev_growth = round((63121 - 61896) / 61896 * 100, 2)
+    assert fy25["revenue_growth_pct"] == pytest.approx(expected_rev_growth)
+
+    # Derived EBITDA: 63121 - (50020 - 1355 - 395) = 14851
+    assert fy25["ebitda"] == pytest.approx(14851.0)
+    assert fy25["ebitda_margin_pct"] == pytest.approx(round(14851 / 63121 * 100, 2))
+
+    # Net Profit Margin: 10671 / 63121 * 100 = 16.91%
+    assert fy25["net_profit_margin_pct"] == pytest.approx(round(10671 / 63121 * 100, 2))
+
+    # Free Cash Flow: 11886 - 1254 = 10632
+    assert fy25["free_cash_flow"] == pytest.approx(10632.0)
+
+    # OCF / PAT ratio drops from FY24 (1.50) to FY25 (1.11)
+    assert fy24["ocf_to_pat_ratio"] == pytest.approx(1.50)
+    assert fy25["ocf_to_pat_ratio"] == pytest.approx(1.11)
+
+
+def test_liquidity_and_working_capital_days(datasets):
+    _, _, metrics, _ = datasets
+    fy21 = metrics.loc[metrics["fiscal_year"] == "FY21"].iloc[0]
+    fy25 = metrics.loc[metrics["fiscal_year"] == "FY25"].iloc[0]
+
+    # FY21 has no FY20 opening balance -> average-balance days must be NaN (never fabricated)
+    assert pd.isna(fy21["inventory_days"])
+    assert pd.isna(fy21["receivable_days"])
+    assert pd.isna(fy21["payable_days"])
+    assert pd.isna(fy21["cash_conversion_cycle_days"])
+
+    # FY25 Working Capital, Current Ratio, Quick Ratio
+    assert fy25["working_capital"] == pytest.approx(22051 - 16537)
+    assert fy25["current_ratio"] == pytest.approx(round(22051 / 16537, 2))
+    assert fy25["quick_ratio"] == pytest.approx(round((22051 - 4415) / 16537, 2))
+
+    # FY25 Average-balance working-capital days
+    fy25_cogs = 19458 + 11273 - 153  # 30,578
+    expected_inv_days = round(((4022 + 4415) / 2) / fy25_cogs * 365, 1)
+    expected_rec_days = round(((2997 + 3819) / 2) / 63121 * 365, 1)
+    expected_pay_days = round(((10486 + 11315) / 2) / fy25_cogs * 365, 1)
+    expected_ccc = round(expected_inv_days + expected_rec_days - expected_pay_days, 1)
+
+    assert fy25["inventory_days"] == pytest.approx(expected_inv_days)
+    assert fy25["receivable_days"] == pytest.approx(expected_rec_days)
+    assert fy25["payable_days"] == pytest.approx(expected_pay_days)
+    assert fy25["cash_conversion_cycle_days"] == pytest.approx(expected_ccc)
+
+
+def test_budget_variance_classification(datasets):
+    _, _, _, variance = datasets
+    fy25_var = variance.loc[variance["fiscal_year"] == "FY25"].iloc[0]
+    fy23_var = variance.loc[variance["fiscal_year"] == "FY23"].iloc[0]
+
+    # FY25: Actual revenue (63,121) < Budget (65,000) -> Unfavourable
+    assert fy25_var["revenue_var_abs"] == pytest.approx(-1879.0)
+    assert fy25_var["revenue_var_status"] == "Unfavourable"
+
+    # FY25: Actual OpEx (48,270) < Budget (49,200) -> Favourable (lower cost is favourable)
+    assert fy25_var["opex_var_abs"] == pytest.approx(-930.0)
+    assert fy25_var["opex_var_status"] == "Favourable"
+
+    # FY23: Actual OpEx (46,432) > Budget (43,900) -> Unfavourable (higher cost is unfavourable)
+    assert fy23_var["opex_var_abs"] == pytest.approx(2532.0)
+    assert fy23_var["opex_var_status"] == "Unfavourable"
+
+
+def test_early_warning_signals_fy25(datasets):
+    _, _, metrics, variance = datasets
+    alerts = evaluate_early_warnings(metrics, variance, target_year="FY25")
+    indicators = {a.indicator for a in alerts}
+
+    assert "Revenue vs. Operating Cash Flow Divergence" in indicators
+    assert "Receivable Days (DSO) Deterioration" in indicators
+    assert "Current Ratio Compression" in indicators
+
+    # Ensure categories properly distinguish actual vs. illustrative budget alerts
+    categories = {a.category for a in alerts}
+    assert "Actual Financial Deterioration" in categories
+    assert "Illustrative Budget Variance" in categories
+
+
+def test_scenario_analysis_ordering(datasets):
+    _, _, metrics, _ = datasets
+    scenarios = run_scenario_analysis(metrics).set_index("scenario")
+    assert scenarios.loc["Conservative", "projected_ebitda"] < scenarios.loc["Base", "projected_ebitda"]
+    assert scenarios.loc["Base", "projected_ebitda"] < scenarios.loc["Optimistic", "projected_ebitda"]
+
+
+def test_sql_vs_python_consistency(datasets):
+    """Verify sql/analysis.sql formulas produce identical results to Python metrics.py."""
+    actuals, budget, metrics, variance = datasets
+    sql_text = (Path(__file__).resolve().parent.parent / "sql" / "analysis.sql").read_text(
+        encoding="utf-8"
+    )
+    queries = [q.strip() for q in sql_text.split(";") if q.strip() and "SELECT" in q.upper()]
+    assert len(queries) == 5, f"Expected 5 analytical SQL queries, found {len(queries)}"
+
+    conn = sqlite3.connect(":memory:")
+    try:
+        actuals[
+            [
+                "fiscal_year",
+                "period_end_date",
+                "reporting_basis",
+                "unit",
+                "source_document",
+                "source_url",
+            ]
+        ].assign(period_end_date=lambda d: d["period_end_date"].dt.strftime("%Y-%m-%d")).to_sql(
+            "reporting_periods", conn, index=False
+        )
+        actuals_sql = actuals.drop(
+            columns=["period_end_date", "reporting_basis", "unit", "source_document", "source_url"]
+        ).copy()
+        for col in actuals_sql.columns:
+            if col != "fiscal_year":
+                actuals_sql[col] = actuals_sql[col].astype(float)
+        actuals_sql.to_sql("financial_actuals", conn, index=False)
+
+        budget_sql = budget.copy()
+        for col in [
+            "budget_revenue",
+            "budget_operating_expenses",
+            "budget_ebitda",
+            "budget_operating_cash_flow",
+        ]:
+            budget_sql[col] = budget_sql[col].astype(float)
+        budget_sql.to_sql("illustrative_budgets", conn, index=False)
+
+        # Query 1: Profitability
+        q1 = pd.read_sql_query(queries[0], conn)
+        for col in ["ebitda", "revenue_growth_pct", "expense_growth_pct", "ebitda_margin_pct", "net_profit_margin_pct"]:
+            pd.testing.assert_series_equal(
+                q1[col].astype(float),
+                metrics[col].astype(float),
+                check_names=False,
+                atol=0.02,
+            )
+
+        # Query 2: Cash Flow
+        q2 = pd.read_sql_query(queries[1], conn)
+        for col in ["free_cash_flow", "ocf_to_pat_ratio", "ocf_growth_pct"]:
+            pd.testing.assert_series_equal(
+                q2[col].astype(float),
+                metrics[col].astype(float),
+                check_names=False,
+                atol=0.02,
+            )
+
+        # Query 3: Liquidity & Working Capital
+        q3 = pd.read_sql_query(queries[2], conn)
+        for col in ["working_capital", "current_ratio", "quick_ratio", "inventory_days", "receivable_days", "payable_days", "cash_conversion_cycle_days"]:
+            pd.testing.assert_series_equal(
+                q3[col].astype(float),
+                metrics[col].astype(float),
+                check_names=False,
+                atol=0.11,
+            )
+
+        # Query 4: Budget vs Actual
+        q4 = pd.read_sql_query(queries[3], conn)
+        assert q4["revenue_variance_status"].tolist() == variance["revenue_var_status"].tolist()
+        assert q4["opex_variance_status"].tolist() == variance["opex_var_status"].tolist()
+        assert q4["ebitda_variance_status"].tolist() == variance["ebitda_var_status"].tolist()
+        assert q4["ocf_variance_status"].tolist() == variance["ocf_var_status"].tolist()
+    finally:
+        conn.close()
+

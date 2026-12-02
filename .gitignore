@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Environment & credentials
+.env
+*.local
+pgpass.conf
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large / raw temporary files
+*.pdf
+*.sql.dump
+*.bak
+*.tmp
+data/cleaned_export/
